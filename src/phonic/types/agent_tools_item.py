@@ -7,5 +7,6 @@ AgentToolsItem = typing.Union[
     typing.Literal["natural_conversation_ending"],
     typing.Literal["choose_not_to_respond"],
     typing.Literal["web_search"],
+    typing.Literal["web_fetch"],
     str,
 ]

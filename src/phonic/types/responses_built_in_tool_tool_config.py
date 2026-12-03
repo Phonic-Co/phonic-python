@@ -4,5 +4,6 @@ import typing
 
 from .built_in_tool_config import BuiltInToolConfig
 from .choose_not_to_respond_tool_config import ChooseNotToRespondToolConfig
+from .web_search_tool_config import WebSearchToolConfig
 
-ResponsesBuiltInToolToolConfig = typing.Union[BuiltInToolConfig, ChooseNotToRespondToolConfig]
+ResponsesBuiltInToolToolConfig = typing.Union[BuiltInToolConfig, WebSearchToolConfig, ChooseNotToRespondToolConfig]

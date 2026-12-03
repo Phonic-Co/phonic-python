@@ -6,15 +6,15 @@ from ..types.web_search_tool_config_speech_before_tool_call import WebSearchTool
 
 class WebSearchToolConfigParams(typing_extensions.TypedDict):
     """
-    Configuration for the `web_search` built-in tool in an agent's `built_in_tool_configs`.
+    Configuration for the `web_search` and `web_fetch` built-in tools.
     """
 
     speech_before_tool_call: WebSearchToolConfigSpeechBeforeToolCall
     """
-    Controls whether the agent speaks before the tool is called. `required`: the agent must speak first. `optional`: the model decides. `suppressed`: the agent is strongly instructed to stay silent before the call (best effort).
+    Controls whether the assistant speaks before the tool is called. `required`: the assistant must speak first. `optional`: the model decides. `suppressed`: the assistant is strongly instructed to stay silent before the call (best effort).
     """
 
     can_run_during_user_speech: typing_extensions.NotRequired[bool]
     """
-    When true, the agent can call web search while the user is still speaking.
+    When true, the assistant can call the tool while the user is still speaking.
     """
