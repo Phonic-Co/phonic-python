@@ -669,7 +669,7 @@ client.agents.upsert(
 <dl>
 <dd>
 
-**input_modality:** `typing.Optional[CreateAgentRequestInputModality]` — How the user talks to the agent. `"speech"` takes user audio; `"text"` takes typed user turns sent with `generate_reply` and `user_message`. Must match `output_modality`. Agents with `"text"` modality cannot have phone numbers.
+**input_modality:** `typing.Optional[CreateAgentRequestInputModality]` — How the user talks to the agent. `"speech"` takes user audio; `"text"` takes typed user turns sent with `generate_reply` and `user_message`. Must match `output_modality`. Agents with `"text"` modality cannot have phone numbers. `"text"` is enabled only by request; contact the Phonic team to turn it on for your organization. For testing an agent with text, you can use [turn replay](/docs/build/agents/replay) (`POST /conversation_items/{id}/replay`) or [`POST /responses`](/api-reference/responses/create).
     
 </dd>
 </dl>
@@ -677,7 +677,7 @@ client.agents.upsert(
 <dl>
 <dd>
 
-**output_modality:** `typing.Optional[CreateAgentRequestOutputModality]` — How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`.
+**output_modality:** `typing.Optional[CreateAgentRequestOutputModality]` — How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
     
 </dd>
 </dl>
@@ -1480,7 +1480,7 @@ client.agents.update(
 <dl>
 <dd>
 
-**input_modality:** `typing.Optional[UpdateAgentRequestInputModality]` — How the user talks to the agent. `"speech"` takes user audio; `"text"` takes typed user turns sent with `generate_reply` and `user_message`. Must match `output_modality`. Agents with `"text"` modality cannot have phone numbers.
+**input_modality:** `typing.Optional[UpdateAgentRequestInputModality]` — How the user talks to the agent. `"speech"` takes user audio; `"text"` takes typed user turns sent with `generate_reply` and `user_message`. Must match `output_modality`. Agents with `"text"` modality cannot have phone numbers. `"text"` is enabled only by request; contact the Phonic team to turn it on for your organization. For testing an agent with text, you can use [turn replay](/docs/build/agents/replay) (`POST /conversation_items/{id}/replay`) or [`POST /responses`](/api-reference/responses/create).
     
 </dd>
 </dl>
@@ -1488,7 +1488,7 @@ client.agents.update(
 <dl>
 <dd>
 
-**output_modality:** `typing.Optional[UpdateAgentRequestOutputModality]` — How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`.
+**output_modality:** `typing.Optional[UpdateAgentRequestOutputModality]` — How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
     
 </dd>
 </dl>

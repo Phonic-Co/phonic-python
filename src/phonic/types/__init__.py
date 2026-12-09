@@ -209,6 +209,7 @@ if typing.TYPE_CHECKING:
     from .responses_tool_name import ResponsesToolName
     from .responses_tool_parameters import ResponsesToolParameters
     from .responses_tool_reference import ResponsesToolReference
+    from .responses_transfer_sip import ResponsesTransferSip
     from .responses_transfer_to_agent_action import ResponsesTransferToAgentAction
     from .responses_transfer_to_phone_number_action import ResponsesTransferToPhoneNumberAction
     from .responses_transfer_to_phone_number_action_on_transfer_no_answer import (
@@ -250,6 +251,7 @@ if typing.TYPE_CHECKING:
     from .tool_speech_before_tool_call import ToolSpeechBeforeToolCall
     from .tool_type import ToolType
     from .transfer_sip import TransferSip
+    from .transfer_sip_auth import TransferSipAuth
     from .tts_response import TtsResponse
     from .unmute_payload import UnmutePayload
     from .update_system_prompt_payload import UpdateSystemPromptPayload
@@ -462,6 +464,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ResponsesToolName": ".responses_tool_name",
     "ResponsesToolParameters": ".responses_tool_parameters",
     "ResponsesToolReference": ".responses_tool_reference",
+    "ResponsesTransferSip": ".responses_transfer_sip",
     "ResponsesTransferToAgentAction": ".responses_transfer_to_agent_action",
     "ResponsesTransferToPhoneNumberAction": ".responses_transfer_to_phone_number_action",
     "ResponsesTransferToPhoneNumberActionOnTransferNoAnswer": ".responses_transfer_to_phone_number_action_on_transfer_no_answer",
@@ -499,6 +502,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ToolSpeechBeforeToolCall": ".tool_speech_before_tool_call",
     "ToolType": ".tool_type",
     "TransferSip": ".transfer_sip",
+    "TransferSipAuth": ".transfer_sip_auth",
     "TtsResponse": ".tts_response",
     "UnmutePayload": ".unmute_payload",
     "UpdateSystemPromptPayload": ".update_system_prompt_payload",
@@ -735,6 +739,7 @@ __all__ = [
     "ResponsesToolName",
     "ResponsesToolParameters",
     "ResponsesToolReference",
+    "ResponsesTransferSip",
     "ResponsesTransferToAgentAction",
     "ResponsesTransferToPhoneNumberAction",
     "ResponsesTransferToPhoneNumberActionOnTransferNoAnswer",
@@ -772,6 +777,7 @@ __all__ = [
     "ToolSpeechBeforeToolCall",
     "ToolType",
     "TransferSip",
+    "TransferSipAuth",
     "TtsResponse",
     "UnmutePayload",
     "UpdateSystemPromptPayload",

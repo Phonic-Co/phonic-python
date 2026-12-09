@@ -6,7 +6,7 @@ import typing_extensions
 from ..types.responses_transfer_to_phone_number_action_on_transfer_no_answer import (
     ResponsesTransferToPhoneNumberActionOnTransferNoAnswer,
 )
-from .transfer_sip import TransferSipParams
+from .responses_transfer_sip import ResponsesTransferSipParams
 
 
 class ResponsesTransferToPhoneNumberActionParams(typing_extensions.TypedDict):
@@ -19,7 +19,7 @@ class ResponsesTransferToPhoneNumberActionParams(typing_extensions.TypedDict):
     The phone number the call would be transferred to, in E.164 format. Null when transferring to `sip` instead.
     """
 
-    sip: typing_extensions.NotRequired[typing.Optional[TransferSipParams]]
+    sip: typing_extensions.NotRequired[typing.Optional[ResponsesTransferSipParams]]
     """
     The SIP destination the call would be transferred to. Null when transferring to `phone_number` instead.
     """

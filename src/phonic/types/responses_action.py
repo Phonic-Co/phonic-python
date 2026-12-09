@@ -8,10 +8,10 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel, UnionMetadata
+from .responses_transfer_sip import ResponsesTransferSip
 from .responses_transfer_to_phone_number_action_on_transfer_no_answer import (
     ResponsesTransferToPhoneNumberActionOnTransferNoAnswer,
 )
-from .transfer_sip import TransferSip
 
 
 class ResponsesAction_AssistantChoseNotToRespond(UncheckedBaseModel):
@@ -74,7 +74,7 @@ class ResponsesAction_TransferToPhoneNumber(UncheckedBaseModel):
 
     type: typing.Literal["transfer_to_phone_number"] = "transfer_to_phone_number"
     phone_number: typing.Optional[str] = None
-    sip: typing.Optional[TransferSip] = None
+    sip: typing.Optional[ResponsesTransferSip] = None
     detect_voicemail: bool
     use_agent_phone_number: bool
     keep_listening: bool
