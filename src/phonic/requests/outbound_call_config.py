@@ -160,12 +160,12 @@ class OutboundCallConfigParams(typing_extensions.TypedDict):
 
     input_modality: typing_extensions.NotRequired[OutboundCallConfigInputModality]
     """
-    How the user talks to the agent. `"speech"` takes user audio; `"text"` takes typed user turns sent with `generate_reply` and `user_message`. Must match `output_modality`. Phone calls only support `"speech"`. Defaults to the agent's `input_modality`, or `"speech"`.
+    How the user talks to the agent. `"speech"` takes user audio; `"text"` takes typed user turns sent with `generate_reply` and `user_message`. Must match `output_modality`. Phone calls only support `"speech"`. Defaults to the agent's `input_modality`, or `"speech"`. `"text"` is enabled only by request; contact the Phonic team to turn it on for your organization. For testing an agent with text, you can use [turn replay](/docs/build/agents/replay) (`POST /conversation_items/{id}/replay`) or [`POST /responses`](/api-reference/responses/create).
     """
 
     output_modality: typing_extensions.NotRequired[OutboundCallConfigOutputModality]
     """
-    How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. Defaults to the agent's `output_modality`, or `"speech"`.
+    How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. Defaults to the agent's `output_modality`, or `"speech"`. `"text"` is enabled only by request; see `input_modality`.
     """
 
     tools: typing_extensions.NotRequired[typing.Sequence[OutboundCallConfigToolsItemParams]]

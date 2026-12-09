@@ -158,6 +158,7 @@ if typing.TYPE_CHECKING:
     from .responses_tool_definition import ResponsesToolDefinitionParams
     from .responses_tool_parameters import ResponsesToolParametersParams
     from .responses_tool_reference import ResponsesToolReferenceParams
+    from .responses_transfer_sip import ResponsesTransferSipParams
     from .responses_transfer_to_agent_action import ResponsesTransferToAgentActionParams
     from .responses_transfer_to_phone_number_action import ResponsesTransferToPhoneNumberActionParams
     from .responses_user_message import ResponsesUserMessageParams
@@ -181,6 +182,7 @@ if typing.TYPE_CHECKING:
     from .tool_parameters_json_schema import ToolParametersJsonSchemaParams
     from .tool_project import ToolProjectParams
     from .transfer_sip import TransferSipParams
+    from .transfer_sip_auth import TransferSipAuthParams
     from .tts_response import TtsResponseParams
     from .unmute_payload import UnmutePayloadParams
     from .update_system_prompt_payload import UpdateSystemPromptPayloadParams
@@ -336,6 +338,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ResponsesToolParametersParams": ".responses_tool_parameters",
     "ResponsesToolParams": ".responses_tool",
     "ResponsesToolReferenceParams": ".responses_tool_reference",
+    "ResponsesTransferSipParams": ".responses_transfer_sip",
     "ResponsesTransferToAgentActionParams": ".responses_transfer_to_agent_action",
     "ResponsesTransferToPhoneNumberActionParams": ".responses_transfer_to_phone_number_action",
     "ResponsesUserMessageParams": ".responses_user_message",
@@ -358,6 +361,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ToolParametersParams": ".tool_parameters",
     "ToolParams": ".tool",
     "ToolProjectParams": ".tool_project",
+    "TransferSipAuthParams": ".transfer_sip_auth",
     "TransferSipParams": ".transfer_sip",
     "TtsResponseParams": ".tts_response",
     "UnmutePayloadParams": ".unmute_payload",
@@ -538,6 +542,7 @@ __all__ = [
     "ResponsesToolParametersParams",
     "ResponsesToolParams",
     "ResponsesToolReferenceParams",
+    "ResponsesTransferSipParams",
     "ResponsesTransferToAgentActionParams",
     "ResponsesTransferToPhoneNumberActionParams",
     "ResponsesUserMessageParams",
@@ -560,6 +565,7 @@ __all__ = [
     "ToolParametersParams",
     "ToolParams",
     "ToolProjectParams",
+    "TransferSipAuthParams",
     "TransferSipParams",
     "TtsResponseParams",
     "UnmutePayloadParams",

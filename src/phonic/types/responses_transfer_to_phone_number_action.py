@@ -5,10 +5,10 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .responses_transfer_sip import ResponsesTransferSip
 from .responses_transfer_to_phone_number_action_on_transfer_no_answer import (
     ResponsesTransferToPhoneNumberActionOnTransferNoAnswer,
 )
-from .transfer_sip import TransferSip
 
 
 class ResponsesTransferToPhoneNumberAction(UncheckedBaseModel):
@@ -21,7 +21,7 @@ class ResponsesTransferToPhoneNumberAction(UncheckedBaseModel):
     The phone number the call would be transferred to, in E.164 format. Null when transferring to `sip` instead.
     """
 
-    sip: typing.Optional[TransferSip] = pydantic.Field(default=None)
+    sip: typing.Optional[ResponsesTransferSip] = pydantic.Field(default=None)
     """
     The SIP destination the call would be transferred to. Null when transferring to `phone_number` instead.
     """

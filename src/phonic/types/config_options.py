@@ -146,12 +146,12 @@ class ConfigOptions(UncheckedBaseModel):
 
     input_modality: typing.Optional[ConfigOptionsInputModality] = pydantic.Field(default=None)
     """
-    How the user talks to the agent. `"speech"` takes user audio; `"text"` takes typed user turns sent with `generate_reply` and `user_message`. Must match `output_modality`. Audio chunks are rejected when this is `"text"`. Phone calls only support `"speech"`. Cannot change during a conversation, including on `reset`. Defaults to the agent's `input_modality`, or `"speech"`.
+    How the user talks to the agent. `"speech"` takes user audio; `"text"` takes typed user turns sent with `generate_reply` and `user_message`. Must match `output_modality`. Audio chunks are rejected when this is `"text"`. Phone calls only support `"speech"`. Cannot change during a conversation, including on `reset`. Defaults to the agent's `input_modality`, or `"speech"`. `"text"` is enabled only by request; contact the Phonic team to turn it on for your organization. For testing an agent with text, you can use [turn replay](/docs/build/agents/replay) (`POST /conversation_items/{id}/replay`) or [`POST /responses`](/api-reference/responses/create).
     """
 
     output_modality: typing.Optional[ConfigOptionsOutputModality] = pydantic.Field(default=None)
     """
-    How the agent replies. `"speech"` streams synthesized audio; `"text"` sends `audio_chunk` messages with text and an empty `audio`. Cannot change during a conversation. Must match `input_modality`. Defaults to the agent's `output_modality`, or `"speech"`.
+    How the agent replies. `"speech"` streams synthesized audio; `"text"` sends `audio_chunk` messages with text and an empty `audio`. Cannot change during a conversation. Must match `input_modality`. Defaults to the agent's `output_modality`, or `"speech"`. `"text"` is enabled only by request; see `input_modality`.
     """
 
     generate_no_input_poke_text: typing.Optional[bool] = pydantic.Field(default=None)

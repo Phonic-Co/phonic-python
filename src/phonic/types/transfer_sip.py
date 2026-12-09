@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .transfer_sip_auth import TransferSipAuth
 
 
 class TransferSip(UncheckedBaseModel):
@@ -20,6 +21,11 @@ class TransferSip(UncheckedBaseModel):
     headers: typing.Optional[typing.Dict[str, str]] = pydantic.Field(default=None)
     """
     Custom SIP headers to send with the transfer. Header names must start with `X-`, and values cannot contain line breaks. Headers require a bridged transfer (keep_listening true, or DTMF set), since a SIP REFER transfer can't carry them.
+    """
+
+    auth: typing.Optional[TransferSipAuth] = pydantic.Field(default=None)
+    """
+    Digest credentials to answer the transfer target's authentication challenge on the INVITE. Auth requires a bridged transfer (keep_listening true, or static DTMF with dynamic_dtmf false), since a SIP REFER transfer can't carry it. Agent-chosen DTMF doesn't count because the agent can choose no digits. Updating `sip` without `auth` clears stored credentials.
     """
 
     if IS_PYDANTIC_V2:
