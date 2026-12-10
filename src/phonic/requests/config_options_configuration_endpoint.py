@@ -17,7 +17,7 @@ class ConfigOptionsConfigurationEndpointParams(typing_extensions.TypedDict):
 
     headers: typing_extensions.NotRequired[typing.Dict[str, str]]
     """
-    Object of key-value pairs sent as headers when calling the endpoint.
+    Object of key-value pairs sent as headers when calling the endpoint. Can't include `webhook-id`, `webhook-timestamp`, `webhook-signature`, `svix-id`, `svix-timestamp`, or `svix-signature` (case-insensitive); Phonic sets these to sign requests.
     """
 
     timeout_ms: typing_extensions.NotRequired[int]

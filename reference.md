@@ -2347,7 +2347,7 @@ Every key must name a top-level parameter. For POST webhooks, every parameter ne
 <dl>
 <dd>
 
-**endpoint_headers:** `typing.Optional[typing.Dict[str, str]]` — Optional headers for webhook tools.
+**endpoint_headers:** `typing.Optional[typing.Dict[str, str]]` — Optional headers for webhook tools. Can't include `webhook-id`, `webhook-timestamp`, `webhook-signature`, `svix-id`, `svix-timestamp`, or `svix-signature` (case-insensitive); Phonic sets these to sign requests.
     
 </dd>
 </dl>
@@ -2862,7 +2862,7 @@ Every key must name a top-level parameter. For POST webhooks, every parameter ne
 <dl>
 <dd>
 
-**endpoint_headers:** `typing.Optional[typing.Dict[str, typing.Optional[str]]]` — Headers for webhook tools. Set to null to clear existing headers.
+**endpoint_headers:** `typing.Optional[typing.Dict[str, typing.Optional[str]]]` — Headers for webhook tools. Set to null to clear existing headers. Can't include `webhook-id`, `webhook-timestamp`, `webhook-signature`, `svix-id`, `svix-timestamp`, or `svix-signature` (case-insensitive); Phonic sets these to sign requests.
     
 </dd>
 </dl>
@@ -4875,6 +4875,144 @@ client.workspace.update(
     
 </dd>
 </dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.workspace.<a href="src/phonic/workspace/client.py">get_request_signing_secret</a>() -> RequestSigningSecretResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the workspace's request signing secret. Phonic signs the
+requests it sends to configuration endpoints and webhook tools with
+this secret using the Standard Webhooks scheme (`webhook-id`,
+`webhook-timestamp` and `webhook-signature` headers), so you can
+verify they came from Phonic.
+
+Requires an API key with workspace access and no project
+restriction, or an access token.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from phonic import Phonic
+from phonic.environment import PhonicEnvironment
+
+client = Phonic(
+    api_key="<token>",
+    environment=PhonicEnvironment.DEFAULT,
+)
+
+client.workspace.get_request_signing_secret()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.workspace.<a href="src/phonic/workspace/client.py">rotate_request_signing_secret</a>() -> RequestSigningSecretResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Generates a new request signing secret for the workspace and returns
+it. The previous secret stops working immediately, so requests signed
+with it no longer verify.
+
+Requires an API key with workspace access and no project
+restriction, or an access token with the `*:manage` permission.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from phonic import Phonic
+from phonic.environment import PhonicEnvironment
+
+client = Phonic(
+    api_key="<token>",
+    environment=PhonicEnvironment.DEFAULT,
+)
+
+client.workspace.rotate_request_signing_secret()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
 
 <dl>
 <dd>
