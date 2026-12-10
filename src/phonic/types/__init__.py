@@ -184,6 +184,7 @@ if typing.TYPE_CHECKING:
     from .replay_tool_call import ReplayToolCall
     from .replay_tool_call_endpoint_method import ReplayToolCallEndpointMethod
     from .replay_tool_call_tool import ReplayToolCallTool
+    from .request_signing_secret_response import RequestSigningSecretResponse
     from .reset_payload import ResetPayload
     from .responses_action import (
         ResponsesAction,
@@ -441,6 +442,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReplayToolCall": ".replay_tool_call",
     "ReplayToolCallEndpointMethod": ".replay_tool_call_endpoint_method",
     "ReplayToolCallTool": ".replay_tool_call_tool",
+    "RequestSigningSecretResponse": ".request_signing_secret_response",
     "ResetPayload": ".reset_payload",
     "ResponsesAction": ".responses_action",
     "ResponsesAction_AssistantChoseNotToRespond": ".responses_action",
@@ -716,6 +718,7 @@ __all__ = [
     "ReplayToolCall",
     "ReplayToolCallEndpointMethod",
     "ReplayToolCallTool",
+    "RequestSigningSecretResponse",
     "ResetPayload",
     "ResponsesAction",
     "ResponsesAction_AssistantChoseNotToRespond",

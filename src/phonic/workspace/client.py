@@ -4,6 +4,7 @@ import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
+from ..types.request_signing_secret_response import RequestSigningSecretResponse
 from .raw_client import AsyncRawWorkspaceClient, RawWorkspaceClient
 from .requests.update_workspace_request_alerts import UpdateWorkspaceRequestAlertsParams
 from .types.workspace_get_response import WorkspaceGetResponse
@@ -108,6 +109,74 @@ class WorkspaceClient:
             alerts=alerts,
             request_options=request_options,
         )
+        return _response.data
+
+    def get_request_signing_secret(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> RequestSigningSecretResponse:
+        """
+        Returns the workspace's request signing secret. Phonic signs the
+        requests it sends to configuration endpoints and webhook tools with
+        this secret using the Standard Webhooks scheme (`webhook-id`,
+        `webhook-timestamp` and `webhook-signature` headers), so you can
+        verify they came from Phonic.
+
+        Requires an API key with workspace access and no project
+        restriction, or an access token.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        RequestSigningSecretResponse
+            Success response
+
+        Examples
+        --------
+        from phonic import Phonic
+
+        client = Phonic(
+            api_key="YOUR_API_KEY",
+        )
+        client.workspace.get_request_signing_secret()
+        """
+        _response = self._raw_client.get_request_signing_secret(request_options=request_options)
+        return _response.data
+
+    def rotate_request_signing_secret(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> RequestSigningSecretResponse:
+        """
+        Generates a new request signing secret for the workspace and returns
+        it. The previous secret stops working immediately, so requests signed
+        with it no longer verify.
+
+        Requires an API key with workspace access and no project
+        restriction, or an access token with the `*:manage` permission.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        RequestSigningSecretResponse
+            Request signing secret rotated
+
+        Examples
+        --------
+        from phonic import Phonic
+
+        client = Phonic(
+            api_key="YOUR_API_KEY",
+        )
+        client.workspace.rotate_request_signing_secret()
+        """
+        _response = self._raw_client.rotate_request_signing_secret(request_options=request_options)
         return _response.data
 
 
@@ -222,4 +291,88 @@ class AsyncWorkspaceClient:
             alerts=alerts,
             request_options=request_options,
         )
+        return _response.data
+
+    async def get_request_signing_secret(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> RequestSigningSecretResponse:
+        """
+        Returns the workspace's request signing secret. Phonic signs the
+        requests it sends to configuration endpoints and webhook tools with
+        this secret using the Standard Webhooks scheme (`webhook-id`,
+        `webhook-timestamp` and `webhook-signature` headers), so you can
+        verify they came from Phonic.
+
+        Requires an API key with workspace access and no project
+        restriction, or an access token.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        RequestSigningSecretResponse
+            Success response
+
+        Examples
+        --------
+        import asyncio
+
+        from phonic import AsyncPhonic
+
+        client = AsyncPhonic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.workspace.get_request_signing_secret()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_request_signing_secret(request_options=request_options)
+        return _response.data
+
+    async def rotate_request_signing_secret(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> RequestSigningSecretResponse:
+        """
+        Generates a new request signing secret for the workspace and returns
+        it. The previous secret stops working immediately, so requests signed
+        with it no longer verify.
+
+        Requires an API key with workspace access and no project
+        restriction, or an access token with the `*:manage` permission.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        RequestSigningSecretResponse
+            Request signing secret rotated
+
+        Examples
+        --------
+        import asyncio
+
+        from phonic import AsyncPhonic
+
+        client = AsyncPhonic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.workspace.rotate_request_signing_secret()
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.rotate_request_signing_secret(request_options=request_options)
         return _response.data

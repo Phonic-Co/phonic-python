@@ -156,7 +156,7 @@ class ToolsClient:
             Required for webhook tools. Must be a publicly routable HTTPS URL without embedded credentials. May contain `{name}` placeholders in the path or query (not the scheme, host, port, or credentials), each filled by a required parameter with location `"url_path"`.
 
         endpoint_headers : typing.Optional[typing.Dict[str, str]]
-            Optional headers for webhook tools.
+            Optional headers for webhook tools. Can't include `webhook-id`, `webhook-timestamp`, `webhook-signature`, `svix-id`, `svix-timestamp`, or `svix-signature` (case-insensitive); Phonic sets these to sign requests.
 
         endpoint_timeout_ms : typing.Optional[int]
             Timeout for webhook tools.
@@ -460,7 +460,7 @@ class ToolsClient:
             URL for webhook tools. Must be a publicly routable HTTPS URL without embedded credentials. May contain `{name}` placeholders in the path or query (not the scheme, host, port, or credentials), each filled by a required parameter with location `"url_path"`.
 
         endpoint_headers : typing.Optional[typing.Dict[str, typing.Optional[str]]]
-            Headers for webhook tools. Set to null to clear existing headers.
+            Headers for webhook tools. Set to null to clear existing headers. Can't include `webhook-id`, `webhook-timestamp`, `webhook-signature`, `svix-id`, `svix-timestamp`, or `svix-signature` (case-insensitive); Phonic sets these to sign requests.
 
         endpoint_timeout_ms : typing.Optional[int]
 
@@ -723,7 +723,7 @@ class AsyncToolsClient:
             Required for webhook tools. Must be a publicly routable HTTPS URL without embedded credentials. May contain `{name}` placeholders in the path or query (not the scheme, host, port, or credentials), each filled by a required parameter with location `"url_path"`.
 
         endpoint_headers : typing.Optional[typing.Dict[str, str]]
-            Optional headers for webhook tools.
+            Optional headers for webhook tools. Can't include `webhook-id`, `webhook-timestamp`, `webhook-signature`, `svix-id`, `svix-timestamp`, or `svix-signature` (case-insensitive); Phonic sets these to sign requests.
 
         endpoint_timeout_ms : typing.Optional[int]
             Timeout for webhook tools.
@@ -1051,7 +1051,7 @@ class AsyncToolsClient:
             URL for webhook tools. Must be a publicly routable HTTPS URL without embedded credentials. May contain `{name}` placeholders in the path or query (not the scheme, host, port, or credentials), each filled by a required parameter with location `"url_path"`.
 
         endpoint_headers : typing.Optional[typing.Dict[str, typing.Optional[str]]]
-            Headers for webhook tools. Set to null to clear existing headers.
+            Headers for webhook tools. Set to null to clear existing headers. Can't include `webhook-id`, `webhook-timestamp`, `webhook-signature`, `svix-id`, `svix-timestamp`, or `svix-signature` (case-insensitive); Phonic sets these to sign requests.
 
         endpoint_timeout_ms : typing.Optional[int]
 

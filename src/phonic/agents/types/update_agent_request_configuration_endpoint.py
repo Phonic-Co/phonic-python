@@ -19,7 +19,7 @@ class UpdateAgentRequestConfigurationEndpoint(UncheckedBaseModel):
 
     headers: typing.Optional[typing.Dict[str, str]] = pydantic.Field(default=None)
     """
-    Object of key-value pairs.
+    Object of key-value pairs. Can't include `webhook-id`, `webhook-timestamp`, `webhook-signature`, `svix-id`, `svix-timestamp`, or `svix-signature` (case-insensitive); Phonic sets these to sign requests.
     """
 
     timeout_ms: typing.Optional[int] = pydantic.Field(default=None)
