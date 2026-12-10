@@ -135,6 +135,7 @@ if typing.TYPE_CHECKING:
     from .replay_conversation_item_response_responses_item import ReplayConversationItemResponseResponsesItemParams
     from .replay_tool_call import ReplayToolCallParams
     from .replay_tool_call_tool import ReplayToolCallToolParams
+    from .request_signing_secret_response import RequestSigningSecretResponseParams
     from .reset_payload import ResetPayloadParams
     from .responses_action import (
         ResponsesActionParams,
@@ -317,6 +318,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ReplayConversationItemResponseResponsesItemParams": ".replay_conversation_item_response_responses_item",
     "ReplayToolCallParams": ".replay_tool_call",
     "ReplayToolCallToolParams": ".replay_tool_call_tool",
+    "RequestSigningSecretResponseParams": ".request_signing_secret_response",
     "ResetPayloadParams": ".reset_payload",
     "ResponsesActionParams": ".responses_action",
     "ResponsesAction_AssistantChoseNotToRespondParams": ".responses_action",
@@ -521,6 +523,7 @@ __all__ = [
     "ReplayConversationItemResponseResponsesItemParams",
     "ReplayToolCallParams",
     "ReplayToolCallToolParams",
+    "RequestSigningSecretResponseParams",
     "ResetPayloadParams",
     "ResponsesActionParams",
     "ResponsesAction_AssistantChoseNotToRespondParams",
