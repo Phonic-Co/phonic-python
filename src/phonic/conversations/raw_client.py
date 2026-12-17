@@ -26,6 +26,7 @@ from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from .requests.conversations_sip_outbound_call_request_sip import ConversationsSipOutboundCallRequestSipParams
+from ..requests.conversation_control_message import ConversationControlMessageParams
 from ..requests.outbound_call_config import OutboundCallConfigParams
 from ..types.basic_error import BasicError
 from ..types.error import Error
@@ -38,6 +39,7 @@ from .websocket_connect import (
     open_reconnectable_conversations_socket_sync,
 )
 from .types.conversations_cancel_response import ConversationsCancelResponse
+from .types.conversations_control_response import ConversationsControlResponse
 from .types.conversations_delete_response import ConversationsDeleteResponse
 from .types.conversations_evaluate_response import ConversationsEvaluateResponse
 from .types.conversations_extract_data_response import ConversationsExtractDataResponse
@@ -406,6 +408,151 @@ class RawConversationsClient:
                         Error,
                         construct_type(
                             type_=Error,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def control(
+        self,
+        id: str,
+        *,
+        request: ConversationControlMessageParams,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[ConversationsControlResponse]:
+        """
+        Sends a control message into an active conversation — the same five control
+        messages supported on the STS WebSocket (`add_system_message`, `generate_reply`,
+        `say`, `update_system_prompt`, and `update_tools_subset`). Works for WebSocket,
+        phone, and SIP calls alike.
+
+        The endpoint waits up to 5 seconds for the running call to apply or reject the
+        message.
+
+        **Timeout caveat:** A `504` response is not a guaranteed no-op: a message already being
+        processed when the endpoint times out can still take effect. For that reason this method
+        does not retry unless `max_retries` is set in `request_options`.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the active conversation to send the control message to.
+
+        request : ConversationControlMessageParams
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[ConversationsControlResponse]
+            Success response
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"conversations/{jsonable_encoder(id)}/control",
+            base_url=self._client_wrapper.get_environment().base,
+            method="POST",
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=ConversationControlMessageParams, direction="write"
+            ),
+            headers={
+                "content-type": "application/json",
+            },
+            # A retried 504 could apply the message twice.
+            request_options={"max_retries": 0, **(request_options or {})},
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ConversationsControlResponse,
+                    construct_type(
+                        type_=ConversationsControlResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BasicError,
+                        construct_type(
+                            type_=BasicError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BasicError,
+                        construct_type(
+                            type_=BasicError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1927,6 +2074,151 @@ class AsyncRawConversationsClient:
                         Error,
                         construct_type(
                             type_=Error,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def control(
+        self,
+        id: str,
+        *,
+        request: ConversationControlMessageParams,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[ConversationsControlResponse]:
+        """
+        Sends a control message into an active conversation — the same five control
+        messages supported on the STS WebSocket (`add_system_message`, `generate_reply`,
+        `say`, `update_system_prompt`, and `update_tools_subset`). Works for WebSocket,
+        phone, and SIP calls alike.
+
+        The endpoint waits up to 5 seconds for the running call to apply or reject the
+        message.
+
+        **Timeout caveat:** A `504` response is not a guaranteed no-op: a message already being
+        processed when the endpoint times out can still take effect. For that reason this method
+        does not retry unless `max_retries` is set in `request_options`.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the active conversation to send the control message to.
+
+        request : ConversationControlMessageParams
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[ConversationsControlResponse]
+            Success response
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"conversations/{jsonable_encoder(id)}/control",
+            base_url=self._client_wrapper.get_environment().base,
+            method="POST",
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=ConversationControlMessageParams, direction="write"
+            ),
+            headers={
+                "content-type": "application/json",
+            },
+            # A retried 504 could apply the message twice.
+            request_options={"max_retries": 0, **(request_options or {})},
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    ConversationsControlResponse,
+                    construct_type(
+                        type_=ConversationsControlResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BasicError,
+                        construct_type(
+                            type_=BasicError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        BasicError,
+                        construct_type(
+                            type_=BasicError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 504:
+                raise GatewayTimeoutError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
