@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager, contextmanager
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from .requests.conversations_sip_outbound_call_request_sip import ConversationsSipOutboundCallRequestSipParams
+from ..requests.conversation_control_message import ConversationControlMessageParams
 from ..requests.outbound_call_config import OutboundCallConfigParams
 from .raw_client import AsyncRawConversationsClient, RawConversationsClient
 from .reconnectable_socket_client import ReconnectableAsyncConversationsSocketClient, ReconnectableConversationsSocketClient
@@ -17,6 +18,7 @@ from .websocket_connect import (
     open_reconnectable_conversations_socket_sync,
 )
 from .types.conversations_cancel_response import ConversationsCancelResponse
+from .types.conversations_control_response import ConversationsControlResponse
 from .types.conversations_delete_response import ConversationsDeleteResponse
 from .types.conversations_evaluate_response import ConversationsEvaluateResponse
 from .types.conversations_extract_data_response import ConversationsExtractDataResponse
@@ -203,6 +205,59 @@ class ConversationsClient:
         )
         """
         _response = self._raw_client.cancel(id, request_options=request_options)
+        return _response.data
+
+    def control(
+        self,
+        id: str,
+        *,
+        request: ConversationControlMessageParams,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ConversationsControlResponse:
+        """
+        Sends a control message into an active conversation — the same five control
+        messages supported on the STS WebSocket (`add_system_message`, `generate_reply`,
+        `say`, `update_system_prompt`, and `update_tools_subset`). Works for WebSocket,
+        phone, and SIP calls alike.
+
+        The endpoint waits up to 5 seconds for the running call to apply or reject the
+        message.
+
+        **Timeout caveat:** A `504` response is not a guaranteed no-op: a message already being
+        processed when the endpoint times out can still take effect. For that reason this method
+        does not retry unless `max_retries` is set in `request_options`.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the active conversation to send the control message to.
+
+        request : ConversationControlMessageParams
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConversationsControlResponse
+            Success response
+
+        Examples
+        --------
+        from phonic import Phonic
+
+        client = Phonic(
+            api_key="YOUR_API_KEY",
+        )
+        client.conversations.control(
+            id="id",
+            request={
+                "type": "add_system_message",
+                "system_message": "The customer's order #4821 has just shipped.",
+            },
+        )
+        """
+        _response = self._raw_client.control(id, request=request, request_options=request_options)
         return _response.data
 
     def delete(
@@ -814,6 +869,67 @@ class AsyncConversationsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.cancel(id, request_options=request_options)
+        return _response.data
+
+    async def control(
+        self,
+        id: str,
+        *,
+        request: ConversationControlMessageParams,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ConversationsControlResponse:
+        """
+        Sends a control message into an active conversation — the same five control
+        messages supported on the STS WebSocket (`add_system_message`, `generate_reply`,
+        `say`, `update_system_prompt`, and `update_tools_subset`). Works for WebSocket,
+        phone, and SIP calls alike.
+
+        The endpoint waits up to 5 seconds for the running call to apply or reject the
+        message.
+
+        **Timeout caveat:** A `504` response is not a guaranteed no-op: a message already being
+        processed when the endpoint times out can still take effect. For that reason this method
+        does not retry unless `max_retries` is set in `request_options`.
+
+        Parameters
+        ----------
+        id : str
+            The ID of the active conversation to send the control message to.
+
+        request : ConversationControlMessageParams
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ConversationsControlResponse
+            Success response
+
+        Examples
+        --------
+        import asyncio
+
+        from phonic import AsyncPhonic
+
+        client = AsyncPhonic(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.conversations.control(
+                id="id",
+                request={
+                    "type": "add_system_message",
+                    "system_message": "The customer's order #4821 has just shipped.",
+                },
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.control(id, request=request, request_options=request_options)
         return _response.data
 
     async def delete(

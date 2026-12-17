@@ -194,7 +194,7 @@ class OutboundCallConfig(UncheckedBaseModel):
 
     model: typing.Optional[OutboundCallConfigModel] = pydantic.Field(default=None)
     """
-    The Phonic speech-to-speech model to generate with. Omit it to use the current default model.
+    The Phonic speech-to-speech model to generate with. `phonic-latest` uses the newest Phonic model and `phonic-1-latest` the newest Phonic 1 model, so an agent on one moves to new models as they ship. Omit it to use the current default model.
     """
 
     audio_speed: typing.Optional[float] = pydantic.Field(default=None)

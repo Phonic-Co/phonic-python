@@ -6,6 +6,7 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .add_system_message_control_message import AddSystemMessageControlMessageParams
     from .add_system_message_payload import AddSystemMessagePayloadParams
     from .agent import AgentParams
     from .agent_configuration_endpoint import AgentConfigurationEndpointParams
@@ -57,6 +58,15 @@ if typing.TYPE_CHECKING:
     from .conversation_agent import ConversationAgentParams
     from .conversation_analysis import ConversationAnalysisParams
     from .conversation_call_info import ConversationCallInfoParams
+    from .conversation_control_message import (
+        ConversationControlMessageParams,
+        ConversationControlMessage_AddSystemMessageParams,
+        ConversationControlMessage_GenerateReplyParams,
+        ConversationControlMessage_SayParams,
+        ConversationControlMessage_UpdateSystemPromptParams,
+        ConversationControlMessage_UpdateToolsSubsetParams,
+    )
+    from .conversation_control_tool_definition import ConversationControlToolDefinitionParams
     from .conversation_created_payload import ConversationCreatedPayloadParams
     from .conversation_deletion_info import ConversationDeletionInfoParams
     from .conversation_eval import ConversationEvalParams
@@ -103,6 +113,7 @@ if typing.TYPE_CHECKING:
     from .external_storage_policy import ExternalStoragePolicyParams
     from .extraction_field import ExtractionFieldParams
     from .extraction_schema import ExtractionSchemaParams
+    from .generate_reply_control_message import GenerateReplyControlMessageParams
     from .generate_reply_payload import GenerateReplyPayloadParams
     from .generate_responses_response import GenerateResponsesResponseParams
     from .generated_response import GeneratedResponseParams
@@ -163,6 +174,7 @@ if typing.TYPE_CHECKING:
     from .responses_transfer_to_agent_action import ResponsesTransferToAgentActionParams
     from .responses_transfer_to_phone_number_action import ResponsesTransferToPhoneNumberActionParams
     from .responses_user_message import ResponsesUserMessageParams
+    from .say_control_message import SayControlMessageParams
     from .say_payload import SayPayloadParams
     from .set_external_id_payload import SetExternalIdPayloadParams
     from .sip_call_error import SipCallErrorParams
@@ -186,7 +198,9 @@ if typing.TYPE_CHECKING:
     from .transfer_sip_auth import TransferSipAuthParams
     from .tts_response import TtsResponseParams
     from .unmute_payload import UnmutePayloadParams
+    from .update_system_prompt_control_message import UpdateSystemPromptControlMessageParams
     from .update_system_prompt_payload import UpdateSystemPromptPayloadParams
+    from .update_tools_subset_control_message import UpdateToolsSubsetControlMessageParams
     from .update_tools_subset_payload import UpdateToolsSubsetPayloadParams
     from .user_finished_speaking_payload import UserFinishedSpeakingPayloadParams
     from .user_started_speaking_payload import UserStartedSpeakingPayloadParams
@@ -195,10 +209,12 @@ if typing.TYPE_CHECKING:
     from .voice import VoiceParams
     from .warning_payload import WarningPayloadParams
     from .warning_payload_warning import WarningPayloadWarningParams
+    from .watermark_detection_result import WatermarkDetectionResultParams
     from .web_search_tool_config import WebSearchToolConfigParams
     from .webhook import WebhookParams
     from .workspace_alert import WorkspaceAlertParams
 _dynamic_imports: typing.Dict[str, str] = {
+    "AddSystemMessageControlMessageParams": ".add_system_message_control_message",
     "AddSystemMessagePayloadParams": ".add_system_message_payload",
     "AgentConfigurationEndpointParams": ".agent_configuration_endpoint",
     "AgentIntegrationParams": ".agent_integration",
@@ -243,6 +259,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConversationAgentParams": ".conversation_agent",
     "ConversationAnalysisParams": ".conversation_analysis",
     "ConversationCallInfoParams": ".conversation_call_info",
+    "ConversationControlMessageParams": ".conversation_control_message",
+    "ConversationControlMessage_AddSystemMessageParams": ".conversation_control_message",
+    "ConversationControlMessage_GenerateReplyParams": ".conversation_control_message",
+    "ConversationControlMessage_SayParams": ".conversation_control_message",
+    "ConversationControlMessage_UpdateSystemPromptParams": ".conversation_control_message",
+    "ConversationControlMessage_UpdateToolsSubsetParams": ".conversation_control_message",
+    "ConversationControlToolDefinitionParams": ".conversation_control_tool_definition",
     "ConversationCreatedPayloadParams": ".conversation_created_payload",
     "ConversationDeletionInfoParams": ".conversation_deletion_info",
     "ConversationEvalParams": ".conversation_eval",
@@ -286,6 +309,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ExternalStoragePolicyParams": ".external_storage_policy",
     "ExtractionFieldParams": ".extraction_field",
     "ExtractionSchemaParams": ".extraction_schema",
+    "GenerateReplyControlMessageParams": ".generate_reply_control_message",
     "GenerateReplyPayloadParams": ".generate_reply_payload",
     "GenerateResponsesResponseParams": ".generate_responses_response",
     "GeneratedResponseParams": ".generated_response",
@@ -344,6 +368,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ResponsesTransferToAgentActionParams": ".responses_transfer_to_agent_action",
     "ResponsesTransferToPhoneNumberActionParams": ".responses_transfer_to_phone_number_action",
     "ResponsesUserMessageParams": ".responses_user_message",
+    "SayControlMessageParams": ".say_control_message",
     "SayPayloadParams": ".say_payload",
     "SetExternalIdPayloadParams": ".set_external_id_payload",
     "SipCallErrorErrorParams": ".sip_call_error_error",
@@ -367,7 +392,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TransferSipParams": ".transfer_sip",
     "TtsResponseParams": ".tts_response",
     "UnmutePayloadParams": ".unmute_payload",
+    "UpdateSystemPromptControlMessageParams": ".update_system_prompt_control_message",
     "UpdateSystemPromptPayloadParams": ".update_system_prompt_payload",
+    "UpdateToolsSubsetControlMessageParams": ".update_tools_subset_control_message",
     "UpdateToolsSubsetPayloadParams": ".update_tools_subset_payload",
     "UserFinishedSpeakingPayloadParams": ".user_finished_speaking_payload",
     "UserStartedSpeakingPayloadParams": ".user_started_speaking_payload",
@@ -376,6 +403,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "VoiceParams": ".voice",
     "WarningPayloadParams": ".warning_payload",
     "WarningPayloadWarningParams": ".warning_payload_warning",
+    "WatermarkDetectionResultParams": ".watermark_detection_result",
     "WebSearchToolConfigParams": ".web_search_tool_config",
     "WebhookParams": ".webhook",
     "WorkspaceAlertParams": ".workspace_alert",
@@ -404,6 +432,7 @@ def __dir__():
 
 
 __all__ = [
+    "AddSystemMessageControlMessageParams",
     "AddSystemMessagePayloadParams",
     "AgentConfigurationEndpointParams",
     "AgentIntegrationParams",
@@ -448,6 +477,13 @@ __all__ = [
     "ConversationAgentParams",
     "ConversationAnalysisParams",
     "ConversationCallInfoParams",
+    "ConversationControlMessageParams",
+    "ConversationControlMessage_AddSystemMessageParams",
+    "ConversationControlMessage_GenerateReplyParams",
+    "ConversationControlMessage_SayParams",
+    "ConversationControlMessage_UpdateSystemPromptParams",
+    "ConversationControlMessage_UpdateToolsSubsetParams",
+    "ConversationControlToolDefinitionParams",
     "ConversationCreatedPayloadParams",
     "ConversationDeletionInfoParams",
     "ConversationEvalParams",
@@ -491,6 +527,7 @@ __all__ = [
     "ExternalStoragePolicyParams",
     "ExtractionFieldParams",
     "ExtractionSchemaParams",
+    "GenerateReplyControlMessageParams",
     "GenerateReplyPayloadParams",
     "GenerateResponsesResponseParams",
     "GeneratedResponseParams",
@@ -549,6 +586,7 @@ __all__ = [
     "ResponsesTransferToAgentActionParams",
     "ResponsesTransferToPhoneNumberActionParams",
     "ResponsesUserMessageParams",
+    "SayControlMessageParams",
     "SayPayloadParams",
     "SetExternalIdPayloadParams",
     "SipCallErrorErrorParams",
@@ -572,7 +610,9 @@ __all__ = [
     "TransferSipParams",
     "TtsResponseParams",
     "UnmutePayloadParams",
+    "UpdateSystemPromptControlMessageParams",
     "UpdateSystemPromptPayloadParams",
+    "UpdateToolsSubsetControlMessageParams",
     "UpdateToolsSubsetPayloadParams",
     "UserFinishedSpeakingPayloadParams",
     "UserStartedSpeakingPayloadParams",
@@ -581,6 +621,7 @@ __all__ = [
     "VoiceParams",
     "WarningPayloadParams",
     "WarningPayloadWarningParams",
+    "WatermarkDetectionResultParams",
     "WebSearchToolConfigParams",
     "WebhookParams",
     "WorkspaceAlertParams",

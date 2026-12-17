@@ -8,6 +8,7 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .types import (
         ConversationsCancelResponse,
+        ConversationsControlResponse,
         ConversationsDeleteResponse,
         ConversationsEvaluateResponse,
         ConversationsEvaluateResponseEvaluation,
@@ -29,6 +30,7 @@ if typing.TYPE_CHECKING:
     )
     from .requests import (
         ConversationsCancelResponseParams,
+        ConversationsControlResponseParams,
         ConversationsDeleteResponseParams,
         ConversationsEvaluateResponseEvaluationParams,
         ConversationsEvaluateResponseParams,
@@ -46,6 +48,8 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "ConversationsCancelResponse": ".types",
     "ConversationsCancelResponseParams": ".requests",
+    "ConversationsControlResponse": ".types",
+    "ConversationsControlResponseParams": ".requests",
     "ConversationsDeleteResponse": ".types",
     "ConversationsDeleteResponseParams": ".requests",
     "ConversationsEvaluateResponse": ".types",
@@ -104,6 +108,8 @@ def __dir__():
 __all__ = [
     "ConversationsCancelResponse",
     "ConversationsCancelResponseParams",
+    "ConversationsControlResponse",
+    "ConversationsControlResponseParams",
     "ConversationsDeleteResponse",
     "ConversationsDeleteResponseParams",
     "ConversationsEvaluateResponse",
