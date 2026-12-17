@@ -6,6 +6,7 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .add_system_message_control_message import AddSystemMessageControlMessage
     from .add_system_message_payload import AddSystemMessagePayload
     from .agent import Agent
     from .agent_audio_format import AgentAudioFormat
@@ -76,6 +77,15 @@ if typing.TYPE_CHECKING:
     from .conversation_analysis import ConversationAnalysis
     from .conversation_background_noise import ConversationBackgroundNoise
     from .conversation_call_info import ConversationCallInfo
+    from .conversation_control_message import (
+        ConversationControlMessage,
+        ConversationControlMessage_AddSystemMessage,
+        ConversationControlMessage_GenerateReply,
+        ConversationControlMessage_Say,
+        ConversationControlMessage_UpdateSystemPrompt,
+        ConversationControlMessage_UpdateToolsSubset,
+    )
+    from .conversation_control_tool_definition import ConversationControlToolDefinition
     from .conversation_created_payload import ConversationCreatedPayload
     from .conversation_deletion_info import ConversationDeletionInfo
     from .conversation_ended_by import ConversationEndedBy
@@ -141,6 +151,7 @@ if typing.TYPE_CHECKING:
     from .extraction_field import ExtractionField
     from .extraction_field_type import ExtractionFieldType
     from .extraction_schema import ExtractionSchema
+    from .generate_reply_control_message import GenerateReplyControlMessage
     from .generate_reply_payload import GenerateReplyPayload
     from .generate_responses_response import GenerateResponsesResponse
     from .generated_response import GeneratedResponse
@@ -217,6 +228,7 @@ if typing.TYPE_CHECKING:
         ResponsesTransferToPhoneNumberActionOnTransferNoAnswer,
     )
     from .responses_user_message import ResponsesUserMessage
+    from .say_control_message import SayControlMessage
     from .say_payload import SayPayload
     from .set_external_id_payload import SetExternalIdPayload
     from .sip_call_error import SipCallError
@@ -255,7 +267,9 @@ if typing.TYPE_CHECKING:
     from .transfer_sip_auth import TransferSipAuth
     from .tts_response import TtsResponse
     from .unmute_payload import UnmutePayload
+    from .update_system_prompt_control_message import UpdateSystemPromptControlMessage
     from .update_system_prompt_payload import UpdateSystemPromptPayload
+    from .update_tools_subset_control_message import UpdateToolsSubsetControlMessage
     from .update_tools_subset_payload import UpdateToolsSubsetPayload
     from .user_finished_speaking_payload import UserFinishedSpeakingPayload
     from .user_started_speaking_payload import UserStartedSpeakingPayload
@@ -264,12 +278,14 @@ if typing.TYPE_CHECKING:
     from .voice import Voice
     from .warning_payload import WarningPayload
     from .warning_payload_warning import WarningPayloadWarning
+    from .watermark_detection_result import WatermarkDetectionResult
     from .web_search_tool_config import WebSearchToolConfig
     from .web_search_tool_config_speech_before_tool_call import WebSearchToolConfigSpeechBeforeToolCall
     from .webhook import Webhook
     from .webhook_event import WebhookEvent
     from .workspace_alert import WorkspaceAlert
 _dynamic_imports: typing.Dict[str, str] = {
+    "AddSystemMessageControlMessage": ".add_system_message_control_message",
     "AddSystemMessagePayload": ".add_system_message_payload",
     "Agent": ".agent",
     "AgentAudioFormat": ".agent_audio_format",
@@ -336,6 +352,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConversationAnalysis": ".conversation_analysis",
     "ConversationBackgroundNoise": ".conversation_background_noise",
     "ConversationCallInfo": ".conversation_call_info",
+    "ConversationControlMessage": ".conversation_control_message",
+    "ConversationControlMessage_AddSystemMessage": ".conversation_control_message",
+    "ConversationControlMessage_GenerateReply": ".conversation_control_message",
+    "ConversationControlMessage_Say": ".conversation_control_message",
+    "ConversationControlMessage_UpdateSystemPrompt": ".conversation_control_message",
+    "ConversationControlMessage_UpdateToolsSubset": ".conversation_control_message",
+    "ConversationControlToolDefinition": ".conversation_control_tool_definition",
     "ConversationCreatedPayload": ".conversation_created_payload",
     "ConversationDeletionInfo": ".conversation_deletion_info",
     "ConversationEndedBy": ".conversation_ended_by",
@@ -399,6 +422,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ExtractionField": ".extraction_field",
     "ExtractionFieldType": ".extraction_field_type",
     "ExtractionSchema": ".extraction_schema",
+    "GenerateReplyControlMessage": ".generate_reply_control_message",
     "GenerateReplyPayload": ".generate_reply_payload",
     "GenerateResponsesResponse": ".generate_responses_response",
     "GeneratedResponse": ".generated_response",
@@ -471,6 +495,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ResponsesTransferToPhoneNumberAction": ".responses_transfer_to_phone_number_action",
     "ResponsesTransferToPhoneNumberActionOnTransferNoAnswer": ".responses_transfer_to_phone_number_action_on_transfer_no_answer",
     "ResponsesUserMessage": ".responses_user_message",
+    "SayControlMessage": ".say_control_message",
     "SayPayload": ".say_payload",
     "SetExternalIdPayload": ".set_external_id_payload",
     "SipCallError": ".sip_call_error",
@@ -507,7 +532,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TransferSipAuth": ".transfer_sip_auth",
     "TtsResponse": ".tts_response",
     "UnmutePayload": ".unmute_payload",
+    "UpdateSystemPromptControlMessage": ".update_system_prompt_control_message",
     "UpdateSystemPromptPayload": ".update_system_prompt_payload",
+    "UpdateToolsSubsetControlMessage": ".update_tools_subset_control_message",
     "UpdateToolsSubsetPayload": ".update_tools_subset_payload",
     "UserFinishedSpeakingPayload": ".user_finished_speaking_payload",
     "UserStartedSpeakingPayload": ".user_started_speaking_payload",
@@ -516,6 +543,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Voice": ".voice",
     "WarningPayload": ".warning_payload",
     "WarningPayloadWarning": ".warning_payload_warning",
+    "WatermarkDetectionResult": ".watermark_detection_result",
     "WebSearchToolConfig": ".web_search_tool_config",
     "WebSearchToolConfigSpeechBeforeToolCall": ".web_search_tool_config_speech_before_tool_call",
     "Webhook": ".webhook",
@@ -546,6 +574,7 @@ def __dir__():
 
 
 __all__ = [
+    "AddSystemMessageControlMessage",
     "AddSystemMessagePayload",
     "Agent",
     "AgentAudioFormat",
@@ -612,6 +641,13 @@ __all__ = [
     "ConversationAnalysis",
     "ConversationBackgroundNoise",
     "ConversationCallInfo",
+    "ConversationControlMessage",
+    "ConversationControlMessage_AddSystemMessage",
+    "ConversationControlMessage_GenerateReply",
+    "ConversationControlMessage_Say",
+    "ConversationControlMessage_UpdateSystemPrompt",
+    "ConversationControlMessage_UpdateToolsSubset",
+    "ConversationControlToolDefinition",
     "ConversationCreatedPayload",
     "ConversationDeletionInfo",
     "ConversationEndedBy",
@@ -675,6 +711,7 @@ __all__ = [
     "ExtractionField",
     "ExtractionFieldType",
     "ExtractionSchema",
+    "GenerateReplyControlMessage",
     "GenerateReplyPayload",
     "GenerateResponsesResponse",
     "GeneratedResponse",
@@ -747,6 +784,7 @@ __all__ = [
     "ResponsesTransferToPhoneNumberAction",
     "ResponsesTransferToPhoneNumberActionOnTransferNoAnswer",
     "ResponsesUserMessage",
+    "SayControlMessage",
     "SayPayload",
     "SetExternalIdPayload",
     "SipCallError",
@@ -783,7 +821,9 @@ __all__ = [
     "TransferSipAuth",
     "TtsResponse",
     "UnmutePayload",
+    "UpdateSystemPromptControlMessage",
     "UpdateSystemPromptPayload",
+    "UpdateToolsSubsetControlMessage",
     "UpdateToolsSubsetPayload",
     "UserFinishedSpeakingPayload",
     "UserStartedSpeakingPayload",
@@ -792,6 +832,7 @@ __all__ = [
     "Voice",
     "WarningPayload",
     "WarningPayloadWarning",
+    "WatermarkDetectionResult",
     "WebSearchToolConfig",
     "WebSearchToolConfigSpeechBeforeToolCall",
     "Webhook",

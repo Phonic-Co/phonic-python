@@ -192,7 +192,7 @@ class OutboundCallConfigParams(typing_extensions.TypedDict):
 
     model: typing_extensions.NotRequired[OutboundCallConfigModelParams]
     """
-    The Phonic speech-to-speech model to generate with. Omit it to use the current default model.
+    The Phonic speech-to-speech model to generate with. `phonic-latest` uses the newest Phonic model and `phonic-1-latest` the newest Phonic 1 model, so an agent on one moves to new models as they ship. Omit it to use the current default model.
     """
 
     audio_speed: typing_extensions.NotRequired[float]

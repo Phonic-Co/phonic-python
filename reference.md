@@ -605,7 +605,7 @@ client.agents.upsert(
 <dl>
 <dd>
 
-**model:** `typing.Optional[CreateAgentRequestModel]` — The Phonic speech-to-speech model to generate with. Omit it to use the current default model.
+**model:** `typing.Optional[CreateAgentRequestModel]` — The Phonic speech-to-speech model to generate with. `phonic-latest` uses the newest Phonic model and `phonic-1-latest` the newest Phonic 1 model, so an agent on one moves to new models as they ship. Omit it to use the current default model.
     
 </dd>
 </dl>
@@ -1416,7 +1416,7 @@ client.agents.update(
 <dl>
 <dd>
 
-**model:** `typing.Optional[UpdateAgentRequestModel]` — The Phonic speech-to-speech model to generate with. Omit it to use the current default model.
+**model:** `typing.Optional[UpdateAgentRequestModel]` — The Phonic speech-to-speech model to generate with. `phonic-latest` uses the newest Phonic model and `phonic-1-latest` the newest Phonic 1 model, so an agent on one moves to new models as they ship. Omit it to use the current default model.
     
 </dd>
 </dl>
@@ -5890,6 +5890,77 @@ client.webhooks.get_secret(
 </dl>
 </details>
 
+## Watermark
+<details><summary><code>client.watermark.<a href="src/phonic/watermark/client.py">detect</a>(...) -> WatermarkDetectionResult</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Checks whether an audio or video file contains Phonic's inaudible
+watermark. Agents embed the watermark in the audio they generate when
+`enable_watermarking` is `true`.
+
+Send the file as the raw request body with a `Content-Length` header.
+Files can be up to 100 MB, about 35 minutes of 24 kHz mono WAV. A long
+recording can take a few minutes to check.
+
+Limited to 1 request per second per workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+client.watermark.detect(...)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `typing.Union[bytes, typing.Iterator[bytes], typing.AsyncIterator[bytes]]` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## ConversationItems
 <details><summary><code>client.conversation_items.<a href="src/phonic/conversation_items/client.py">replay</a>(...) -> ReplayConversationItemResponse</code></summary>
 <dl>
@@ -6345,6 +6416,97 @@ client.conversations.cancel(
 <dd>
 
 **id:** `str` — The ID of the conversation to cancel.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversations.<a href="src/phonic/conversations/client.py">control</a>(...) -> ConversationsControlResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends a control message into an active conversation — the same five control
+messages supported on the STS WebSocket (`add_system_message`, `generate_reply`,
+`say`, `update_system_prompt`, and `update_tools_subset`). Works for WebSocket,
+phone, and SIP calls alike.
+
+The endpoint waits up to 5 seconds for the running call to apply or reject the
+message.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from phonic import Phonic
+from phonic.environment import PhonicEnvironment
+
+client = Phonic(
+    api_key="<token>",
+    environment=PhonicEnvironment.DEFAULT,
+)
+
+client.conversations.control(
+    id="id",
+    request={
+        "type": "add_system_message",
+        "system_message": "The customer\'s order #4821 has just shipped."
+    },
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The ID of the active conversation to send the control message to.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `ConversationControlMessage` 
     
 </dd>
 </dl>
@@ -8129,7 +8291,7 @@ client.responses.create(
 <dl>
 <dd>
 
-**model:** `typing.Optional[GenerateResponsesRequestModel]` — The Phonic speech-to-speech model to generate with. Omit it to use the current default model.
+**model:** `typing.Optional[GenerateResponsesRequestModel]` — The Phonic speech-to-speech model to generate with. `phonic-latest` uses the newest Phonic model and `phonic-1-latest` the newest Phonic 1 model, so an agent on one moves to new models as they ship. Omit it to use the current default model.
     
 </dd>
 </dl>
