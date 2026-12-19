@@ -25,7 +25,7 @@ class AgentsAddCustomPhoneNumberRequestSip(UncheckedBaseModel):
         default=None
     )
     """
-    Whether media (SRTP) encryption is used on calls on this phone number.
+    Whether media (SRTP) encryption is used on calls on this phone number. With `disabled`, an inbound SRTP offer is answered with unencrypted RTP rather than rejected. `allowed` uses SRTP when the carrier offers it; `required` rejects calls that can't negotiate SRTP. Numbers added through an agent's `custom_phone_numbers` always use `disabled`.
     """
 
     if IS_PYDANTIC_V2:

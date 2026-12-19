@@ -6044,7 +6044,7 @@ client.conversation_items.replay(
 <dl>
 <dd>
 
-**num_responses:** `typing.Optional[int]` — Number of alternative responses to generate.
+**num_responses:** `typing.Optional[int]` — Number of alternative responses to generate. To sample several responses for the same turn, send one request with a larger `num_responses` instead of repeating the request.
     
 </dd>
 </dl>
@@ -8315,7 +8315,7 @@ client.responses.create(
 <dl>
 <dd>
 
-**num_responses:** `typing.Optional[int]` — Number of alternative responses to generate.
+**num_responses:** `typing.Optional[int]` — Number of alternative responses to generate. To sample several responses for the same input, send one request with a larger `num_responses` instead of repeating the request.
     
 </dd>
 </dl>
