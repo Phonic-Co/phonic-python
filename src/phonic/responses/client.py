@@ -118,7 +118,7 @@ class ResponsesClient:
             The intelligence level of the assistant. `high` uses a more capable model for more complex reasoning, while `standard` is optimized for lower latency.
 
         num_responses : typing.Optional[int]
-            Number of alternative responses to generate.
+            Number of alternative responses to generate. To sample several responses for the same input, send one request with a larger `num_responses` instead of repeating the request.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -279,7 +279,7 @@ class AsyncResponsesClient:
             The intelligence level of the assistant. `high` uses a more capable model for more complex reasoning, while `standard` is optimized for lower latency.
 
         num_responses : typing.Optional[int]
-            Number of alternative responses to generate.
+            Number of alternative responses to generate. To sample several responses for the same input, send one request with a larger `num_responses` instead of repeating the request.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
