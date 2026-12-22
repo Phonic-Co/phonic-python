@@ -206,6 +206,11 @@ class AgentParams(typing_extensions.TypedDict):
     These words, or short phrases, will be more accurately recognized by the agent.
     """
 
+    mcp_server_ids: typing_extensions.NotRequired[typing.Sequence[str]]
+    """
+    IDs of the MCP servers whose tools are available to the agent.
+    """
+
     observability_integrations: typing_extensions.NotRequired[typing.Sequence[typing.Literal["braintrust"]]]
     """
     Names of observability integrations enabled for the agent. Each must be one of the supported providers.
@@ -249,6 +254,11 @@ class AgentParams(typing_extensions.TypedDict):
     output_modality: AgentOutputModality
     """
     How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
+    """
+
+    welcome_message_delay_ms: int
+    """
+    Milliseconds to wait before playing the welcome message.
     """
 
     configuration_endpoint: typing.Optional[AgentConfigurationEndpointParams]

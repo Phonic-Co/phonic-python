@@ -257,6 +257,11 @@ class CreateAgentRequestParams(typing_extensions.TypedDict):
     How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
     """
 
+    welcome_message_delay_ms: typing_extensions.NotRequired[int]
+    """
+    Milliseconds to wait before playing the welcome message.
+    """
+
     configuration_endpoint: typing_extensions.NotRequired[
         typing.Optional[CreateAgentRequestConfigurationEndpointParams]
     ]

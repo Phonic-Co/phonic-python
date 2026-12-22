@@ -3,6 +3,7 @@
 import typing
 
 import typing_extensions
+from ..types.voice_gender import VoiceGender
 
 
 class VoiceParams(typing_extensions.TypedDict):
@@ -24,4 +25,24 @@ class VoiceParams(typing_extensions.TypedDict):
     audio_url: str
     """
     Presigned URL to the voice sample audio file. Expires in 7 days.
+    """
+
+    gender: typing.Optional[VoiceGender]
+    """
+    The voice's gender. `null` when not set.
+    """
+
+    accent: typing.Optional[str]
+    """
+    The voice's accent. `null` when not set.
+    """
+
+    style_tags: typing.Sequence[str]
+    """
+    Tags describing the voice's style.
+    """
+
+    language_proficiency: typing.Dict[str, int]
+    """
+    How well the voice speaks each language, keyed by language code: `1` supported, `2` proficient, `3` fluent, `4` native. Languages that are not listed are unrated.
     """

@@ -153,6 +153,7 @@ client.agents.create(
     detect_voicemail_tone=True,
     input_modality="speech",
     output_modality="speech",
+    welcome_message_delay_ms=0,
     configuration_endpoint=CreateAgentRequestConfigurationEndpoint(
         url="https://api.example.com/config",
         headers={
@@ -286,6 +287,7 @@ client.agents.upsert(
     detect_voicemail_tone=True,
     input_modality="speech",
     output_modality="speech",
+    welcome_message_delay_ms=0,
     configuration_endpoint=CreateAgentRequestConfigurationEndpoint(
         url="https://api.example.com/config",
         headers={
@@ -685,6 +687,14 @@ client.agents.upsert(
 <dl>
 <dd>
 
+**welcome_message_delay_ms:** `typing.Optional[int]` — Milliseconds to wait before playing the welcome message.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **configuration_endpoint:** `typing.Optional[CreateAgentRequestConfigurationEndpoint]` — When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.
     
 </dd>
@@ -1065,6 +1075,7 @@ client.agents.update(
     detect_voicemail_tone=True,
     input_modality="speech",
     output_modality="speech",
+    welcome_message_delay_ms=0,
     configuration_endpoint=UpdateAgentRequestConfigurationEndpoint(
         url="https://api.example.com/config",
         headers={
@@ -1489,6 +1500,14 @@ client.agents.update(
 <dd>
 
 **output_modality:** `typing.Optional[UpdateAgentRequestOutputModality]` — How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**welcome_message_delay_ms:** `typing.Optional[int]` — Milliseconds to wait before playing the welcome message.
     
 </dd>
 </dl>
@@ -4871,7 +4890,7 @@ client.workspace.update(
 <dl>
 <dd>
 
-**alerts:** `typing.Optional[UpdateWorkspaceRequestAlerts]` — Email alert recipients, keyed by alert type. Replaces the workspace's alerts; alert types omitted from this object are removed.
+**alerts:** `typing.Optional[UpdateWorkspaceRequestAlerts]` — Alert recipients to update, keyed by alert type. Alert types omitted from this object keep their stored recipients.
     
 </dd>
 </dl>
@@ -6044,7 +6063,7 @@ client.conversation_items.replay(
 <dl>
 <dd>
 
-**num_responses:** `typing.Optional[int]` — Number of alternative responses to generate.
+**num_responses:** `typing.Optional[int]` — Number of alternative responses to generate. To sample several responses for the same turn, send one request with a larger `num_responses` instead of repeating the request.
     
 </dd>
 </dl>
@@ -6980,6 +6999,7 @@ client.conversations.outbound_call(
         detect_voicemail_tone=True,
         input_modality="speech",
         output_modality="speech",
+        welcome_message_delay_ms=0,
         tools=[
             "keypad_input"
         ],
@@ -7870,6 +7890,14 @@ client.projects.update(
 <dl>
 <dd>
 
+**max_conversation_starts_per_minute:** `typing.Optional[int]` — Maximum number of conversations that can start per minute in this project. When `null`, the workspace limit is used. Cannot exceed the workspace limit.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -8315,7 +8343,7 @@ client.responses.create(
 <dl>
 <dd>
 
-**num_responses:** `typing.Optional[int]` — Number of alternative responses to generate.
+**num_responses:** `typing.Optional[int]` — Number of alternative responses to generate. To sample several responses for the same input, send one request with a larger `num_responses` instead of repeating the request.
     
 </dd>
 </dl>

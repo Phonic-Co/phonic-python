@@ -51,9 +51,9 @@ class ConversationParams(typing_extensions.TypedDict):
     External ID for conversation tracking.
     """
 
-    origin: ConversationOrigin
+    origin: typing.Optional[ConversationOrigin]
     """
-    The origin of the conversation.
+    The origin of the conversation. `null` when unknown.
     """
 
     model: ConversationModelParams
@@ -276,6 +276,11 @@ class ConversationParams(typing_extensions.TypedDict):
     Whether the agent replied with `"speech"` or `"text"` in the conversation.
     """
 
+    welcome_message_delay_ms: int
+    """
+    Milliseconds the agent waited before playing the welcome message.
+    """
+
     task_results: typing.Dict[str, typing.Any]
     """
     Results from conversation evaluations and extractions.
@@ -291,9 +296,9 @@ class ConversationParams(typing_extensions.TypedDict):
     Phone call metadata. `null` for non-phone call conversations.
     """
 
-    analysis: ConversationAnalysisParams
+    analysis: typing.Optional[ConversationAnalysisParams]
     """
-    Analysis of the conversation including latencies and interruptions.
+    Analysis of the conversation including latencies and interruptions. `null` when the transcripts or audio recordings have been deleted.
     """
 
     is_redacted: typing_extensions.NotRequired[bool]

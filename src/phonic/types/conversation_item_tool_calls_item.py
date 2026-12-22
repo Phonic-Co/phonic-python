@@ -6,6 +6,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .conversation_item_tool_calls_item_integration import ConversationItemToolCallsItemIntegration
 from .conversation_item_tool_calls_item_request_body import ConversationItemToolCallsItemRequestBody
 from .conversation_item_tool_calls_item_tool import ConversationItemToolCallsItemTool
 
@@ -17,9 +18,9 @@ class ConversationItemToolCallsItem(UncheckedBaseModel):
     """
 
     tool: ConversationItemToolCallsItemTool
-    integration: typing.Optional[str] = pydantic.Field(default=None)
+    integration: typing.Optional[ConversationItemToolCallsItemIntegration] = pydantic.Field(default=None)
     """
-    The integration associated with the tool, if any.
+    The integration action behind the tool. Only present for integration tool calls.
     """
 
     endpoint_method: typing.Optional[str] = pydantic.Field(default=None)
@@ -60,6 +61,11 @@ class ConversationItemToolCallsItem(UncheckedBaseModel):
     tool_call_output_timeout_ms: typing.Optional[float] = pydantic.Field(default=None)
     """
     Timeout in milliseconds for websocket tool calls.
+    """
+
+    context: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The context the tool returned. Only present for `custom_context` tool calls.
     """
 
     request_body: typing.Optional[ConversationItemToolCallsItemRequestBody] = pydantic.Field(default=None)

@@ -152,6 +152,11 @@ class ConfigOptionsParams(typing_extensions.TypedDict):
     How the agent replies. `"speech"` streams synthesized audio; `"text"` sends `audio_chunk` messages with text and an empty `audio`. Cannot change during a conversation. Must match `input_modality`. Defaults to the agent's `output_modality`, or `"speech"`. `"text"` is enabled only by request; see `input_modality`.
     """
 
+    welcome_message_delay_ms: typing_extensions.NotRequired[int]
+    """
+    Milliseconds to wait before playing the welcome message. Defaults to the agent's `welcome_message_delay_ms`, or `0`.
+    """
+
     generate_no_input_poke_text: typing_extensions.NotRequired[bool]
     """
     Whether the agent writes the no-input prompt from the conversation so far instead of repeating `no_input_poke_text`.

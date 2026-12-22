@@ -88,6 +88,7 @@ client.agents.create(
     detect_voicemail_tone=True,
     input_modality="speech",
     output_modality="speech",
+    welcome_message_delay_ms=0,
     configuration_endpoint=CreateAgentRequestConfigurationEndpoint(
         url="https://api.example.com/config",
         headers={
@@ -160,6 +161,7 @@ async def main() -> None:
         detect_voicemail_tone=True,
         input_modality="speech",
         output_modality="speech",
+        welcome_message_delay_ms=0,
         configuration_endpoint=CreateAgentRequestConfigurationEndpoint(
             url="https://api.example.com/config",
             headers={

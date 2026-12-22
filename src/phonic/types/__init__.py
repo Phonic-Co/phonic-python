@@ -72,6 +72,8 @@ if typing.TYPE_CHECKING:
     from .config_options_turn_taking import ConfigOptionsTurnTaking
     from .config_payload import ConfigPayload
     from .conflict_error_body import ConflictErrorBody
+    from .conflict_error_body_error import ConflictErrorBodyError
+    from .conflict_error_body_error_data import ConflictErrorBodyErrorData
     from .conversation import Conversation
     from .conversation_agent import ConversationAgent
     from .conversation_analysis import ConversationAnalysis
@@ -104,6 +106,7 @@ if typing.TYPE_CHECKING:
     from .conversation_item import ConversationItem
     from .conversation_item_role import ConversationItemRole
     from .conversation_item_tool_calls_item import ConversationItemToolCallsItem
+    from .conversation_item_tool_calls_item_integration import ConversationItemToolCallsItemIntegration
     from .conversation_item_tool_calls_item_request_body import ConversationItemToolCallsItemRequestBody
     from .conversation_item_tool_calls_item_tool import ConversationItemToolCallsItemTool
     from .conversation_model import ConversationModel
@@ -276,6 +279,7 @@ if typing.TYPE_CHECKING:
     from .validation_error import ValidationError
     from .validation_error_error import ValidationErrorError
     from .voice import Voice
+    from .voice_gender import VoiceGender
     from .warning_payload import WarningPayload
     from .warning_payload_warning import WarningPayloadWarning
     from .watermark_detection_result import WatermarkDetectionResult
@@ -284,6 +288,9 @@ if typing.TYPE_CHECKING:
     from .webhook import Webhook
     from .webhook_event import WebhookEvent
     from .workspace_alert import WorkspaceAlert
+    from .workspace_alert_roles_item import WorkspaceAlertRolesItem
+    from .workspace_alert_update import WorkspaceAlertUpdate
+    from .workspace_alert_update_roles_item import WorkspaceAlertUpdateRolesItem
 _dynamic_imports: typing.Dict[str, str] = {
     "AddSystemMessageControlMessage": ".add_system_message_control_message",
     "AddSystemMessagePayload": ".add_system_message_payload",
@@ -347,6 +354,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConfigOptionsTurnTaking": ".config_options_turn_taking",
     "ConfigPayload": ".config_payload",
     "ConflictErrorBody": ".conflict_error_body",
+    "ConflictErrorBodyError": ".conflict_error_body_error",
+    "ConflictErrorBodyErrorData": ".conflict_error_body_error_data",
     "Conversation": ".conversation",
     "ConversationAgent": ".conversation_agent",
     "ConversationAnalysis": ".conversation_analysis",
@@ -377,6 +386,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConversationItem": ".conversation_item",
     "ConversationItemRole": ".conversation_item_role",
     "ConversationItemToolCallsItem": ".conversation_item_tool_calls_item",
+    "ConversationItemToolCallsItemIntegration": ".conversation_item_tool_calls_item_integration",
     "ConversationItemToolCallsItemRequestBody": ".conversation_item_tool_calls_item_request_body",
     "ConversationItemToolCallsItemTool": ".conversation_item_tool_calls_item_tool",
     "ConversationModel": ".conversation_model",
@@ -541,6 +551,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ValidationError": ".validation_error",
     "ValidationErrorError": ".validation_error_error",
     "Voice": ".voice",
+    "VoiceGender": ".voice_gender",
     "WarningPayload": ".warning_payload",
     "WarningPayloadWarning": ".warning_payload_warning",
     "WatermarkDetectionResult": ".watermark_detection_result",
@@ -549,6 +560,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Webhook": ".webhook",
     "WebhookEvent": ".webhook_event",
     "WorkspaceAlert": ".workspace_alert",
+    "WorkspaceAlertRolesItem": ".workspace_alert_roles_item",
+    "WorkspaceAlertUpdate": ".workspace_alert_update",
+    "WorkspaceAlertUpdateRolesItem": ".workspace_alert_update_roles_item",
 }
 
 
@@ -636,6 +650,8 @@ __all__ = [
     "ConfigOptionsTurnTaking",
     "ConfigPayload",
     "ConflictErrorBody",
+    "ConflictErrorBodyError",
+    "ConflictErrorBodyErrorData",
     "Conversation",
     "ConversationAgent",
     "ConversationAnalysis",
@@ -666,6 +682,7 @@ __all__ = [
     "ConversationItem",
     "ConversationItemRole",
     "ConversationItemToolCallsItem",
+    "ConversationItemToolCallsItemIntegration",
     "ConversationItemToolCallsItemRequestBody",
     "ConversationItemToolCallsItemTool",
     "ConversationModel",
@@ -830,6 +847,7 @@ __all__ = [
     "ValidationError",
     "ValidationErrorError",
     "Voice",
+    "VoiceGender",
     "WarningPayload",
     "WarningPayloadWarning",
     "WatermarkDetectionResult",
@@ -838,4 +856,7 @@ __all__ = [
     "Webhook",
     "WebhookEvent",
     "WorkspaceAlert",
+    "WorkspaceAlertRolesItem",
+    "WorkspaceAlertUpdate",
+    "WorkspaceAlertUpdateRolesItem",
 ]

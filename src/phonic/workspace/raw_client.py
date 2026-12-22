@@ -11,6 +11,7 @@ from ..core.request_options import RequestOptions
 from ..core.serialization import convert_and_respect_annotation_metadata
 from ..core.unchecked_base_model import construct_type
 from ..errors.bad_request_error import BadRequestError
+from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.internal_server_error import InternalServerError
 from ..errors.unauthorized_error import UnauthorizedError
@@ -125,7 +126,7 @@ class RawWorkspaceClient:
             IP addresses or CIDR ranges allowed to access the workspace.
 
         alerts : typing.Optional[UpdateWorkspaceRequestAlertsParams]
-            Email alert recipients, keyed by alert type. Replaces the workspace's alerts; alert types omitted from this object are removed.
+            Alert recipients to update, keyed by alert type. Alert types omitted from this object keep their stored recipients.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -187,6 +188,17 @@ class RawWorkspaceClient:
                 )
             if _response.status_code == 403:
                 raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -479,7 +491,7 @@ class AsyncRawWorkspaceClient:
             IP addresses or CIDR ranges allowed to access the workspace.
 
         alerts : typing.Optional[UpdateWorkspaceRequestAlertsParams]
-            Email alert recipients, keyed by alert type. Replaces the workspace's alerts; alert types omitted from this object are removed.
+            Alert recipients to update, keyed by alert type. Alert types omitted from this object keep their stored recipients.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -541,6 +553,17 @@ class AsyncRawWorkspaceClient:
                 )
             if _response.status_code == 403:
                 raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

@@ -234,14 +234,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 4.64.1
-current_generation: d51c94c91062b9c9049d626a8ab332d9181e8d03
+  - commit_sha: 906488421239aa185a8b838f930d83e187703c9d
+    tree_hash: 118939e27181146f293cb03b67345564af701a75
+    timestamp: 2026-12-22T22:57:00.406Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 4.64.1
+current_generation: 906488421239aa185a8b838f930d83e187703c9d
 patches:
   - id: patch-9f961cf7
     content_hash: sha256:fdbdd9c4c5474281466594f3b4a5cf21125c78689046f55ac4252bac113188f9
     original_commit: 9f961cf752bd7866b173fc6da737ee4f9803d3d9
     original_message: Don't let a send end the session on a reconnectable close (#196)
     original_author: arunwpm-work <arun@phonic.co>
-    base_generation: d51c94c91062b9c9049d626a8ab332d9181e8d03
+    base_generation: 906488421239aa185a8b838f930d83e187703c9d
     files:
       - tests/custom/test_reconnectable_socket_client.py
     patch_content: |
@@ -1644,7 +1650,7 @@ patches:
     original_commit: 958bafc00ff763caea1d402268a42c63838339ee
     original_message: Detect dropped STS sockets in seconds and reconnect immediately (#203)
     original_author: arunwpm-work <arun@phonic.co>
-    base_generation: d51c94c91062b9c9049d626a8ab332d9181e8d03
+    base_generation: 906488421239aa185a8b838f930d83e187703c9d
     files:
       - pyproject.toml
       - tests/custom/test_reconnectable_socket_client.py
@@ -1923,7 +1929,7 @@ patches:
 
         [tool.poetry]
         name = "phonic"
-        version = "0.33.23"
+        version = "0.33.24"
         description = ""
         readme = "README.md"
         authors = []

@@ -56,7 +56,7 @@ class ConversationItemsClient:
             The system prompt to use when generating replay responses. Use this to test prompt changes against this conversation turn. Omit it to replay the turn with the system prompt it originally ran with.
 
         num_responses : typing.Optional[int]
-            Number of alternative responses to generate.
+            Number of alternative responses to generate. To sample several responses for the same turn, send one request with a larger `num_responses` instead of repeating the request.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -127,7 +127,7 @@ class AsyncConversationItemsClient:
             The system prompt to use when generating replay responses. Use this to test prompt changes against this conversation turn. Omit it to replay the turn with the system prompt it originally ran with.
 
         num_responses : typing.Optional[int]
-            Number of alternative responses to generate.
+            Number of alternative responses to generate. To sample several responses for the same turn, send one request with a larger `num_responses` instead of repeating the request.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

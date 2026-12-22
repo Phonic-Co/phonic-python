@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
 from .conversation_item_role import ConversationItemRole
 from .conversation_item_tool_calls_item import ConversationItemToolCallsItem
+from .language_code import LanguageCode
 
 
 class ConversationItem(UncheckedBaseModel):
@@ -26,6 +27,11 @@ class ConversationItem(UncheckedBaseModel):
     Who spoke in this turn.
     """
 
+    languages: typing.Optional[typing.List[LanguageCode]] = pydantic.Field(default=None)
+    """
+    Distinct languages detected in this turn (user only). Empty when no languages were recorded.
+    """
+
     live_transcript: typing.Optional[str] = pydantic.Field(default=None)
     """
     Live transcript of this turn. `null` when the turn has been redacted.
@@ -33,7 +39,7 @@ class ConversationItem(UncheckedBaseModel):
 
     post_call_transcript: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Post-call processed transcript.
+    Post-call processed transcript (user only). `null` when the turn has been redacted.
     """
 
     redacted_transcript: typing.Optional[str] = pydantic.Field(default=None)
@@ -41,9 +47,9 @@ class ConversationItem(UncheckedBaseModel):
     The redacted transcript of this turn. `null` when the turn is not redacted.
     """
 
-    duration_ms: float = pydantic.Field()
+    duration_ms: typing.Optional[float] = pydantic.Field(default=None)
     """
-    Duration of this turn in milliseconds.
+    Duration of this turn in milliseconds. `null` when unknown or when the audio recordings have been deleted.
     """
 
     started_at: dt.datetime = pydantic.Field()

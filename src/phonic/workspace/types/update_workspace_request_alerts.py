@@ -5,17 +5,27 @@ import typing
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2
 from ...core.unchecked_base_model import UncheckedBaseModel
-from ...types.workspace_alert import WorkspaceAlert
+from ...types.workspace_alert_update import WorkspaceAlertUpdate
 
 
 class UpdateWorkspaceRequestAlerts(UncheckedBaseModel):
     """
-    Email alert recipients, keyed by alert type. Replaces the workspace's alerts; alert types omitted from this object are removed.
+    Alert recipients to update, keyed by alert type. Alert types omitted from this object keep their stored recipients.
     """
 
-    configuration_endpoint_error: typing.Optional[WorkspaceAlert] = pydantic.Field(default=None)
+    configuration_endpoint_error: typing.Optional[WorkspaceAlertUpdate] = pydantic.Field(default=None)
     """
     Recipients notified when an agent's configuration endpoint call fails.
+    """
+
+    workspace_concurrency_limit: typing.Optional[WorkspaceAlertUpdate] = pydantic.Field(default=None)
+    """
+    Recipients notified when the workspace approaches or reaches its concurrent conversations limit.
+    """
+
+    billing: typing.Optional[WorkspaceAlertUpdate] = pydantic.Field(default=None)
+    """
+    Recipients notified about billing. An API key cannot change these recipients; sending values that differ from the stored ones is rejected with a 403.
     """
 
     if IS_PYDANTIC_V2:

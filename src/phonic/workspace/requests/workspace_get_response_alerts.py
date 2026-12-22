@@ -6,10 +6,20 @@ from ...requests.workspace_alert import WorkspaceAlertParams
 
 class WorkspaceGetResponseAlertsParams(typing_extensions.TypedDict):
     """
-    Email alert recipients for the workspace, keyed by alert type.
+    Alert recipients for the workspace, keyed by alert type.
     """
 
     configuration_endpoint_error: WorkspaceAlertParams
     """
     Recipients notified when an agent's configuration endpoint call fails.
+    """
+
+    workspace_concurrency_limit: WorkspaceAlertParams
+    """
+    Recipients notified when the workspace approaches or reaches its concurrent conversations limit.
+    """
+
+    billing: WorkspaceAlertParams
+    """
+    Recipients notified about billing.
     """

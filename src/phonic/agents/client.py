@@ -166,6 +166,7 @@ class AgentsClient:
         detect_voicemail_tone: typing.Optional[bool] = OMIT,
         input_modality: typing.Optional[CreateAgentRequestInputModality] = OMIT,
         output_modality: typing.Optional[CreateAgentRequestOutputModality] = OMIT,
+        welcome_message_delay_ms: typing.Optional[int] = OMIT,
         configuration_endpoint: typing.Optional[CreateAgentRequestConfigurationEndpointParams] = OMIT,
         inbound_rollout: typing.Optional[float] = OMIT,
         inbound_rollout_forward_phone_number: typing.Optional[str] = OMIT,
@@ -327,6 +328,9 @@ class AgentsClient:
         output_modality : typing.Optional[CreateAgentRequestOutputModality]
             How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
 
+        welcome_message_delay_ms : typing.Optional[int]
+            Milliseconds to wait before playing the welcome message.
+
         configuration_endpoint : typing.Optional[CreateAgentRequestConfigurationEndpointParams]
             When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.
 
@@ -412,6 +416,7 @@ class AgentsClient:
             detect_voicemail_tone=True,
             input_modality="speech",
             output_modality="speech",
+            welcome_message_delay_ms=0,
             configuration_endpoint={
                 "url": "https://api.example.com/config",
                 "headers": {"Authorization": "Bearer token123"},
@@ -467,6 +472,7 @@ class AgentsClient:
             detect_voicemail_tone=detect_voicemail_tone,
             input_modality=input_modality,
             output_modality=output_modality,
+            welcome_message_delay_ms=welcome_message_delay_ms,
             configuration_endpoint=configuration_endpoint,
             inbound_rollout=inbound_rollout,
             inbound_rollout_forward_phone_number=inbound_rollout_forward_phone_number,
@@ -538,6 +544,7 @@ class AgentsClient:
         detect_voicemail_tone: typing.Optional[bool] = OMIT,
         input_modality: typing.Optional[CreateAgentRequestInputModality] = OMIT,
         output_modality: typing.Optional[CreateAgentRequestOutputModality] = OMIT,
+        welcome_message_delay_ms: typing.Optional[int] = OMIT,
         configuration_endpoint: typing.Optional[CreateAgentRequestConfigurationEndpointParams] = OMIT,
         inbound_rollout: typing.Optional[float] = OMIT,
         inbound_rollout_forward_phone_number: typing.Optional[str] = OMIT,
@@ -705,6 +712,9 @@ class AgentsClient:
         output_modality : typing.Optional[CreateAgentRequestOutputModality]
             How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
 
+        welcome_message_delay_ms : typing.Optional[int]
+            Milliseconds to wait before playing the welcome message.
+
         configuration_endpoint : typing.Optional[CreateAgentRequestConfigurationEndpointParams]
             When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.
 
@@ -790,6 +800,7 @@ class AgentsClient:
             detect_voicemail_tone=True,
             input_modality="speech",
             output_modality="speech",
+            welcome_message_delay_ms=0,
             configuration_endpoint={
                 "url": "https://api.example.com/config",
                 "headers": {"Authorization": "Bearer token123"},
@@ -847,6 +858,7 @@ class AgentsClient:
             detect_voicemail_tone=detect_voicemail_tone,
             input_modality=input_modality,
             output_modality=output_modality,
+            welcome_message_delay_ms=welcome_message_delay_ms,
             configuration_endpoint=configuration_endpoint,
             inbound_rollout=inbound_rollout,
             inbound_rollout_forward_phone_number=inbound_rollout_forward_phone_number,
@@ -1002,6 +1014,7 @@ class AgentsClient:
         detect_voicemail_tone: typing.Optional[bool] = OMIT,
         input_modality: typing.Optional[UpdateAgentRequestInputModality] = OMIT,
         output_modality: typing.Optional[UpdateAgentRequestOutputModality] = OMIT,
+        welcome_message_delay_ms: typing.Optional[int] = OMIT,
         configuration_endpoint: typing.Optional[UpdateAgentRequestConfigurationEndpointParams] = OMIT,
         inbound_rollout: typing.Optional[float] = OMIT,
         inbound_rollout_forward_phone_number: typing.Optional[str] = OMIT,
@@ -1175,6 +1188,9 @@ class AgentsClient:
         output_modality : typing.Optional[UpdateAgentRequestOutputModality]
             How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
 
+        welcome_message_delay_ms : typing.Optional[int]
+            Milliseconds to wait before playing the welcome message.
+
         configuration_endpoint : typing.Optional[UpdateAgentRequestConfigurationEndpointParams]
             When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.
 
@@ -1261,6 +1277,7 @@ class AgentsClient:
             detect_voicemail_tone=True,
             input_modality="speech",
             output_modality="speech",
+            welcome_message_delay_ms=0,
             configuration_endpoint={
                 "url": "https://api.example.com/config",
                 "headers": {"Authorization": "Bearer token123"},
@@ -1320,6 +1337,7 @@ class AgentsClient:
             detect_voicemail_tone=detect_voicemail_tone,
             input_modality=input_modality,
             output_modality=output_modality,
+            welcome_message_delay_ms=welcome_message_delay_ms,
             configuration_endpoint=configuration_endpoint,
             inbound_rollout=inbound_rollout,
             inbound_rollout_forward_phone_number=inbound_rollout_forward_phone_number,
@@ -1720,6 +1738,7 @@ class AsyncAgentsClient:
         detect_voicemail_tone: typing.Optional[bool] = OMIT,
         input_modality: typing.Optional[CreateAgentRequestInputModality] = OMIT,
         output_modality: typing.Optional[CreateAgentRequestOutputModality] = OMIT,
+        welcome_message_delay_ms: typing.Optional[int] = OMIT,
         configuration_endpoint: typing.Optional[CreateAgentRequestConfigurationEndpointParams] = OMIT,
         inbound_rollout: typing.Optional[float] = OMIT,
         inbound_rollout_forward_phone_number: typing.Optional[str] = OMIT,
@@ -1881,6 +1900,9 @@ class AsyncAgentsClient:
         output_modality : typing.Optional[CreateAgentRequestOutputModality]
             How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
 
+        welcome_message_delay_ms : typing.Optional[int]
+            Milliseconds to wait before playing the welcome message.
+
         configuration_endpoint : typing.Optional[CreateAgentRequestConfigurationEndpointParams]
             When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.
 
@@ -1973,6 +1995,7 @@ class AsyncAgentsClient:
                 detect_voicemail_tone=True,
                 input_modality="speech",
                 output_modality="speech",
+                welcome_message_delay_ms=0,
                 configuration_endpoint={
                     "url": "https://api.example.com/config",
                     "headers": {"Authorization": "Bearer token123"},
@@ -2031,6 +2054,7 @@ class AsyncAgentsClient:
             detect_voicemail_tone=detect_voicemail_tone,
             input_modality=input_modality,
             output_modality=output_modality,
+            welcome_message_delay_ms=welcome_message_delay_ms,
             configuration_endpoint=configuration_endpoint,
             inbound_rollout=inbound_rollout,
             inbound_rollout_forward_phone_number=inbound_rollout_forward_phone_number,
@@ -2102,6 +2126,7 @@ class AsyncAgentsClient:
         detect_voicemail_tone: typing.Optional[bool] = OMIT,
         input_modality: typing.Optional[CreateAgentRequestInputModality] = OMIT,
         output_modality: typing.Optional[CreateAgentRequestOutputModality] = OMIT,
+        welcome_message_delay_ms: typing.Optional[int] = OMIT,
         configuration_endpoint: typing.Optional[CreateAgentRequestConfigurationEndpointParams] = OMIT,
         inbound_rollout: typing.Optional[float] = OMIT,
         inbound_rollout_forward_phone_number: typing.Optional[str] = OMIT,
@@ -2269,6 +2294,9 @@ class AsyncAgentsClient:
         output_modality : typing.Optional[CreateAgentRequestOutputModality]
             How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
 
+        welcome_message_delay_ms : typing.Optional[int]
+            Milliseconds to wait before playing the welcome message.
+
         configuration_endpoint : typing.Optional[CreateAgentRequestConfigurationEndpointParams]
             When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.
 
@@ -2361,6 +2389,7 @@ class AsyncAgentsClient:
                 detect_voicemail_tone=True,
                 input_modality="speech",
                 output_modality="speech",
+                welcome_message_delay_ms=0,
                 configuration_endpoint={
                     "url": "https://api.example.com/config",
                     "headers": {"Authorization": "Bearer token123"},
@@ -2421,6 +2450,7 @@ class AsyncAgentsClient:
             detect_voicemail_tone=detect_voicemail_tone,
             input_modality=input_modality,
             output_modality=output_modality,
+            welcome_message_delay_ms=welcome_message_delay_ms,
             configuration_endpoint=configuration_endpoint,
             inbound_rollout=inbound_rollout,
             inbound_rollout_forward_phone_number=inbound_rollout_forward_phone_number,
@@ -2592,6 +2622,7 @@ class AsyncAgentsClient:
         detect_voicemail_tone: typing.Optional[bool] = OMIT,
         input_modality: typing.Optional[UpdateAgentRequestInputModality] = OMIT,
         output_modality: typing.Optional[UpdateAgentRequestOutputModality] = OMIT,
+        welcome_message_delay_ms: typing.Optional[int] = OMIT,
         configuration_endpoint: typing.Optional[UpdateAgentRequestConfigurationEndpointParams] = OMIT,
         inbound_rollout: typing.Optional[float] = OMIT,
         inbound_rollout_forward_phone_number: typing.Optional[str] = OMIT,
@@ -2765,6 +2796,9 @@ class AsyncAgentsClient:
         output_modality : typing.Optional[UpdateAgentRequestOutputModality]
             How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
 
+        welcome_message_delay_ms : typing.Optional[int]
+            Milliseconds to wait before playing the welcome message.
+
         configuration_endpoint : typing.Optional[UpdateAgentRequestConfigurationEndpointParams]
             When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.
 
@@ -2858,6 +2892,7 @@ class AsyncAgentsClient:
                 detect_voicemail_tone=True,
                 input_modality="speech",
                 output_modality="speech",
+                welcome_message_delay_ms=0,
                 configuration_endpoint={
                     "url": "https://api.example.com/config",
                     "headers": {"Authorization": "Bearer token123"},
@@ -2920,6 +2955,7 @@ class AsyncAgentsClient:
             detect_voicemail_tone=detect_voicemail_tone,
             input_modality=input_modality,
             output_modality=output_modality,
+            welcome_message_delay_ms=welcome_message_delay_ms,
             configuration_endpoint=configuration_endpoint,
             inbound_rollout=inbound_rollout,
             inbound_rollout_forward_phone_number=inbound_rollout_forward_phone_number,

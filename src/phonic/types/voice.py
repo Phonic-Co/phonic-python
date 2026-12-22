@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .voice_gender import VoiceGender
 
 
 class Voice(UncheckedBaseModel):
@@ -26,6 +27,26 @@ class Voice(UncheckedBaseModel):
     audio_url: str = pydantic.Field()
     """
     Presigned URL to the voice sample audio file. Expires in 7 days.
+    """
+
+    gender: typing.Optional[VoiceGender] = pydantic.Field(default=None)
+    """
+    The voice's gender. `null` when not set.
+    """
+
+    accent: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The voice's accent. `null` when not set.
+    """
+
+    style_tags: typing.List[str] = pydantic.Field()
+    """
+    Tags describing the voice's style.
+    """
+
+    language_proficiency: typing.Dict[str, int] = pydantic.Field()
+    """
+    How well the voice speaks each language, keyed by language code: `1` supported, `2` proficient, `3` fluent, `4` native. Languages that are not listed are unrated.
     """
 
     if IS_PYDANTIC_V2:

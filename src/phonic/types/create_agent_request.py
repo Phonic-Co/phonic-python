@@ -261,6 +261,11 @@ class CreateAgentRequest(UncheckedBaseModel):
     How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
     """
 
+    welcome_message_delay_ms: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Milliseconds to wait before playing the welcome message.
+    """
+
     configuration_endpoint: typing.Optional[CreateAgentRequestConfigurationEndpoint] = pydantic.Field(default=None)
     """
     When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.

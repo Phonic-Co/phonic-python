@@ -3,10 +3,26 @@
 import typing
 
 import typing_extensions
+from ..types.workspace_alert_roles_item import WorkspaceAlertRolesItem
 
 
 class WorkspaceAlertParams(typing_extensions.TypedDict):
     emails: typing.Sequence[str]
     """
-    Email addresses that receive the alert. Must be unique. An empty list stores the alert with no recipients.
+    Email addresses that receive the alert.
+    """
+
+    roles: typing.Sequence[WorkspaceAlertRolesItem]
+    """
+    Workspace roles whose members receive the alert.
+    """
+
+    member_user_ids: typing.Sequence[str]
+    """
+    User IDs of the workspace members who receive the alert.
+    """
+
+    version: int
+    """
+    Incremented each time the alert is saved. `0` when it has never been saved.
     """
