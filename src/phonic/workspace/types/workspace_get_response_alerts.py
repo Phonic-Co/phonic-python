@@ -10,12 +10,22 @@ from ...types.workspace_alert import WorkspaceAlert
 
 class WorkspaceGetResponseAlerts(UncheckedBaseModel):
     """
-    Email alert recipients for the workspace, keyed by alert type.
+    Alert recipients for the workspace, keyed by alert type.
     """
 
     configuration_endpoint_error: WorkspaceAlert = pydantic.Field()
     """
     Recipients notified when an agent's configuration endpoint call fails.
+    """
+
+    workspace_concurrency_limit: WorkspaceAlert = pydantic.Field()
+    """
+    Recipients notified when the workspace approaches or reaches its concurrent conversations limit.
+    """
+
+    billing: WorkspaceAlert = pydantic.Field()
+    """
+    Recipients notified about billing.
     """
 
     if IS_PYDANTIC_V2:

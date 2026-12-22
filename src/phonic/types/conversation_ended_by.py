@@ -13,6 +13,7 @@ ConversationEndedBy = typing.Union[
         "configuration_endpoint_timed_out",
         "configuration_endpoint_error",
         "configuration_endpoint_invalid_response",
+        "configuration_endpoint_rejected",
         "error",
     ],
     typing.Any,

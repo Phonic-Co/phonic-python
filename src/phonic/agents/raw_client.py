@@ -218,6 +218,7 @@ class RawAgentsClient:
         detect_voicemail_tone: typing.Optional[bool] = OMIT,
         input_modality: typing.Optional[CreateAgentRequestInputModality] = OMIT,
         output_modality: typing.Optional[CreateAgentRequestOutputModality] = OMIT,
+        welcome_message_delay_ms: typing.Optional[int] = OMIT,
         configuration_endpoint: typing.Optional[CreateAgentRequestConfigurationEndpointParams] = OMIT,
         inbound_rollout: typing.Optional[float] = OMIT,
         inbound_rollout_forward_phone_number: typing.Optional[str] = OMIT,
@@ -379,6 +380,9 @@ class RawAgentsClient:
         output_modality : typing.Optional[CreateAgentRequestOutputModality]
             How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
 
+        welcome_message_delay_ms : typing.Optional[int]
+            Milliseconds to wait before playing the welcome message.
+
         configuration_endpoint : typing.Optional[CreateAgentRequestConfigurationEndpointParams]
             When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.
 
@@ -500,6 +504,7 @@ class RawAgentsClient:
                 "detect_voicemail_tone": detect_voicemail_tone,
                 "input_modality": input_modality,
                 "output_modality": output_modality,
+                "welcome_message_delay_ms": welcome_message_delay_ms,
                 "configuration_endpoint": convert_and_respect_annotation_metadata(
                     object_=configuration_endpoint,
                     annotation=typing.Optional[CreateAgentRequestConfigurationEndpointParams],
@@ -569,6 +574,17 @@ class RawAgentsClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -652,6 +668,7 @@ class RawAgentsClient:
         detect_voicemail_tone: typing.Optional[bool] = OMIT,
         input_modality: typing.Optional[CreateAgentRequestInputModality] = OMIT,
         output_modality: typing.Optional[CreateAgentRequestOutputModality] = OMIT,
+        welcome_message_delay_ms: typing.Optional[int] = OMIT,
         configuration_endpoint: typing.Optional[CreateAgentRequestConfigurationEndpointParams] = OMIT,
         inbound_rollout: typing.Optional[float] = OMIT,
         inbound_rollout_forward_phone_number: typing.Optional[str] = OMIT,
@@ -819,6 +836,9 @@ class RawAgentsClient:
         output_modality : typing.Optional[CreateAgentRequestOutputModality]
             How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
 
+        welcome_message_delay_ms : typing.Optional[int]
+            Milliseconds to wait before playing the welcome message.
+
         configuration_endpoint : typing.Optional[CreateAgentRequestConfigurationEndpointParams]
             When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.
 
@@ -946,6 +966,7 @@ class RawAgentsClient:
                 "detect_voicemail_tone": detect_voicemail_tone,
                 "input_modality": input_modality,
                 "output_modality": output_modality,
+                "welcome_message_delay_ms": welcome_message_delay_ms,
                 "configuration_endpoint": convert_and_respect_annotation_metadata(
                     object_=configuration_endpoint,
                     annotation=typing.Optional[CreateAgentRequestConfigurationEndpointParams],
@@ -1241,6 +1262,7 @@ class RawAgentsClient:
         detect_voicemail_tone: typing.Optional[bool] = OMIT,
         input_modality: typing.Optional[UpdateAgentRequestInputModality] = OMIT,
         output_modality: typing.Optional[UpdateAgentRequestOutputModality] = OMIT,
+        welcome_message_delay_ms: typing.Optional[int] = OMIT,
         configuration_endpoint: typing.Optional[UpdateAgentRequestConfigurationEndpointParams] = OMIT,
         inbound_rollout: typing.Optional[float] = OMIT,
         inbound_rollout_forward_phone_number: typing.Optional[str] = OMIT,
@@ -1414,6 +1436,9 @@ class RawAgentsClient:
         output_modality : typing.Optional[UpdateAgentRequestOutputModality]
             How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
 
+        welcome_message_delay_ms : typing.Optional[int]
+            Milliseconds to wait before playing the welcome message.
+
         configuration_endpoint : typing.Optional[UpdateAgentRequestConfigurationEndpointParams]
             When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.
 
@@ -1544,6 +1569,7 @@ class RawAgentsClient:
                 "detect_voicemail_tone": detect_voicemail_tone,
                 "input_modality": input_modality,
                 "output_modality": output_modality,
+                "welcome_message_delay_ms": welcome_message_delay_ms,
                 "configuration_endpoint": convert_and_respect_annotation_metadata(
                     object_=configuration_endpoint,
                     annotation=typing.Optional[UpdateAgentRequestConfigurationEndpointParams],
@@ -2320,6 +2346,7 @@ class AsyncRawAgentsClient:
         detect_voicemail_tone: typing.Optional[bool] = OMIT,
         input_modality: typing.Optional[CreateAgentRequestInputModality] = OMIT,
         output_modality: typing.Optional[CreateAgentRequestOutputModality] = OMIT,
+        welcome_message_delay_ms: typing.Optional[int] = OMIT,
         configuration_endpoint: typing.Optional[CreateAgentRequestConfigurationEndpointParams] = OMIT,
         inbound_rollout: typing.Optional[float] = OMIT,
         inbound_rollout_forward_phone_number: typing.Optional[str] = OMIT,
@@ -2481,6 +2508,9 @@ class AsyncRawAgentsClient:
         output_modality : typing.Optional[CreateAgentRequestOutputModality]
             How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
 
+        welcome_message_delay_ms : typing.Optional[int]
+            Milliseconds to wait before playing the welcome message.
+
         configuration_endpoint : typing.Optional[CreateAgentRequestConfigurationEndpointParams]
             When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.
 
@@ -2602,6 +2632,7 @@ class AsyncRawAgentsClient:
                 "detect_voicemail_tone": detect_voicemail_tone,
                 "input_modality": input_modality,
                 "output_modality": output_modality,
+                "welcome_message_delay_ms": welcome_message_delay_ms,
                 "configuration_endpoint": convert_and_respect_annotation_metadata(
                     object_=configuration_endpoint,
                     annotation=typing.Optional[CreateAgentRequestConfigurationEndpointParams],
@@ -2671,6 +2702,17 @@ class AsyncRawAgentsClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -2754,6 +2796,7 @@ class AsyncRawAgentsClient:
         detect_voicemail_tone: typing.Optional[bool] = OMIT,
         input_modality: typing.Optional[CreateAgentRequestInputModality] = OMIT,
         output_modality: typing.Optional[CreateAgentRequestOutputModality] = OMIT,
+        welcome_message_delay_ms: typing.Optional[int] = OMIT,
         configuration_endpoint: typing.Optional[CreateAgentRequestConfigurationEndpointParams] = OMIT,
         inbound_rollout: typing.Optional[float] = OMIT,
         inbound_rollout_forward_phone_number: typing.Optional[str] = OMIT,
@@ -2921,6 +2964,9 @@ class AsyncRawAgentsClient:
         output_modality : typing.Optional[CreateAgentRequestOutputModality]
             How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
 
+        welcome_message_delay_ms : typing.Optional[int]
+            Milliseconds to wait before playing the welcome message.
+
         configuration_endpoint : typing.Optional[CreateAgentRequestConfigurationEndpointParams]
             When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.
 
@@ -3048,6 +3094,7 @@ class AsyncRawAgentsClient:
                 "detect_voicemail_tone": detect_voicemail_tone,
                 "input_modality": input_modality,
                 "output_modality": output_modality,
+                "welcome_message_delay_ms": welcome_message_delay_ms,
                 "configuration_endpoint": convert_and_respect_annotation_metadata(
                     object_=configuration_endpoint,
                     annotation=typing.Optional[CreateAgentRequestConfigurationEndpointParams],
@@ -3343,6 +3390,7 @@ class AsyncRawAgentsClient:
         detect_voicemail_tone: typing.Optional[bool] = OMIT,
         input_modality: typing.Optional[UpdateAgentRequestInputModality] = OMIT,
         output_modality: typing.Optional[UpdateAgentRequestOutputModality] = OMIT,
+        welcome_message_delay_ms: typing.Optional[int] = OMIT,
         configuration_endpoint: typing.Optional[UpdateAgentRequestConfigurationEndpointParams] = OMIT,
         inbound_rollout: typing.Optional[float] = OMIT,
         inbound_rollout_forward_phone_number: typing.Optional[str] = OMIT,
@@ -3516,6 +3564,9 @@ class AsyncRawAgentsClient:
         output_modality : typing.Optional[UpdateAgentRequestOutputModality]
             How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
 
+        welcome_message_delay_ms : typing.Optional[int]
+            Milliseconds to wait before playing the welcome message.
+
         configuration_endpoint : typing.Optional[UpdateAgentRequestConfigurationEndpointParams]
             When not `null`, at the beginning of the conversation the agent will make a POST request to this endpoint to get configuration options.
 
@@ -3646,6 +3697,7 @@ class AsyncRawAgentsClient:
                 "detect_voicemail_tone": detect_voicemail_tone,
                 "input_modality": input_modality,
                 "output_modality": output_modality,
+                "welcome_message_delay_ms": welcome_message_delay_ms,
                 "configuration_endpoint": convert_and_respect_annotation_metadata(
                     object_=configuration_endpoint,
                     annotation=typing.Optional[UpdateAgentRequestConfigurationEndpointParams],

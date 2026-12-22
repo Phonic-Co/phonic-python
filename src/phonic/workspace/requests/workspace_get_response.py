@@ -42,7 +42,12 @@ class WorkspaceGetResponseParams(typing_extensions.TypedDict):
     IP addresses or CIDR ranges allowed to access the workspace.
     """
 
+    is_discoverable: bool
+    """
+    Whether the workspace is discoverable.
+    """
+
     alerts: WorkspaceGetResponseAlertsParams
     """
-    Email alert recipients for the workspace, keyed by alert type.
+    Alert recipients for the workspace, keyed by alert type.
     """

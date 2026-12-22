@@ -54,6 +54,8 @@ if typing.TYPE_CHECKING:
     from .config_options_tasks_item import ConfigOptionsTasksItemParams
     from .config_payload import ConfigPayloadParams
     from .conflict_error_body import ConflictErrorBodyParams
+    from .conflict_error_body_error import ConflictErrorBodyErrorParams
+    from .conflict_error_body_error_data import ConflictErrorBodyErrorDataParams
     from .conversation import ConversationParams
     from .conversation_agent import ConversationAgentParams
     from .conversation_analysis import ConversationAnalysisParams
@@ -79,6 +81,7 @@ if typing.TYPE_CHECKING:
     from .conversation_extraction_schema import ConversationExtractionSchemaParams
     from .conversation_item import ConversationItemParams
     from .conversation_item_tool_calls_item import ConversationItemToolCallsItemParams
+    from .conversation_item_tool_calls_item_integration import ConversationItemToolCallsItemIntegrationParams
     from .conversation_item_tool_calls_item_request_body import ConversationItemToolCallsItemRequestBodyParams
     from .conversation_item_tool_calls_item_tool import ConversationItemToolCallsItemToolParams
     from .conversation_model import ConversationModelParams
@@ -213,6 +216,7 @@ if typing.TYPE_CHECKING:
     from .web_search_tool_config import WebSearchToolConfigParams
     from .webhook import WebhookParams
     from .workspace_alert import WorkspaceAlertParams
+    from .workspace_alert_update import WorkspaceAlertUpdateParams
 _dynamic_imports: typing.Dict[str, str] = {
     "AddSystemMessageControlMessageParams": ".add_system_message_control_message",
     "AddSystemMessagePayloadParams": ".add_system_message_payload",
@@ -255,6 +259,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConfigOptionsPronunciationDictionaryItemParams": ".config_options_pronunciation_dictionary_item",
     "ConfigOptionsTasksItemParams": ".config_options_tasks_item",
     "ConfigPayloadParams": ".config_payload",
+    "ConflictErrorBodyErrorDataParams": ".conflict_error_body_error_data",
+    "ConflictErrorBodyErrorParams": ".conflict_error_body_error",
     "ConflictErrorBodyParams": ".conflict_error_body",
     "ConversationAgentParams": ".conversation_agent",
     "ConversationAnalysisParams": ".conversation_analysis",
@@ -277,6 +283,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConversationExtractionParams": ".conversation_extraction",
     "ConversationExtractionSchemaParams": ".conversation_extraction_schema",
     "ConversationItemParams": ".conversation_item",
+    "ConversationItemToolCallsItemIntegrationParams": ".conversation_item_tool_calls_item_integration",
     "ConversationItemToolCallsItemParams": ".conversation_item_tool_calls_item",
     "ConversationItemToolCallsItemRequestBodyParams": ".conversation_item_tool_calls_item_request_body",
     "ConversationItemToolCallsItemToolParams": ".conversation_item_tool_calls_item_tool",
@@ -407,6 +414,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebSearchToolConfigParams": ".web_search_tool_config",
     "WebhookParams": ".webhook",
     "WorkspaceAlertParams": ".workspace_alert",
+    "WorkspaceAlertUpdateParams": ".workspace_alert_update",
 }
 
 
@@ -473,6 +481,8 @@ __all__ = [
     "ConfigOptionsPronunciationDictionaryItemParams",
     "ConfigOptionsTasksItemParams",
     "ConfigPayloadParams",
+    "ConflictErrorBodyErrorDataParams",
+    "ConflictErrorBodyErrorParams",
     "ConflictErrorBodyParams",
     "ConversationAgentParams",
     "ConversationAnalysisParams",
@@ -495,6 +505,7 @@ __all__ = [
     "ConversationExtractionParams",
     "ConversationExtractionSchemaParams",
     "ConversationItemParams",
+    "ConversationItemToolCallsItemIntegrationParams",
     "ConversationItemToolCallsItemParams",
     "ConversationItemToolCallsItemRequestBodyParams",
     "ConversationItemToolCallsItemToolParams",
@@ -625,4 +636,5 @@ __all__ = [
     "WebSearchToolConfigParams",
     "WebhookParams",
     "WorkspaceAlertParams",
+    "WorkspaceAlertUpdateParams",
 ]

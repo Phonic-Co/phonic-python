@@ -4,6 +4,7 @@ import datetime as dt
 import typing
 
 import typing_extensions
+from .conversation_item_tool_calls_item_integration import ConversationItemToolCallsItemIntegrationParams
 from .conversation_item_tool_calls_item_request_body import ConversationItemToolCallsItemRequestBodyParams
 from .conversation_item_tool_calls_item_tool import ConversationItemToolCallsItemToolParams
 
@@ -15,9 +16,9 @@ class ConversationItemToolCallsItemParams(typing_extensions.TypedDict):
     """
 
     tool: ConversationItemToolCallsItemToolParams
-    integration: typing_extensions.NotRequired[typing.Optional[str]]
+    integration: typing_extensions.NotRequired[ConversationItemToolCallsItemIntegrationParams]
     """
-    The integration associated with the tool, if any.
+    The integration action behind the tool. Only present for integration tool calls.
     """
 
     endpoint_method: typing_extensions.NotRequired[typing.Optional[str]]
@@ -58,6 +59,11 @@ class ConversationItemToolCallsItemParams(typing_extensions.TypedDict):
     tool_call_output_timeout_ms: typing_extensions.NotRequired[typing.Optional[float]]
     """
     Timeout in milliseconds for websocket tool calls.
+    """
+
+    context: typing_extensions.NotRequired[str]
+    """
+    The context the tool returned. Only present for `custom_context` tool calls.
     """
 
     request_body: typing.Optional[ConversationItemToolCallsItemRequestBodyParams]

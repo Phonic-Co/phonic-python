@@ -168,6 +168,11 @@ class OutboundCallConfigParams(typing_extensions.TypedDict):
     How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. Defaults to the agent's `output_modality`, or `"speech"`. `"text"` is enabled only by request; see `input_modality`.
     """
 
+    welcome_message_delay_ms: typing_extensions.NotRequired[int]
+    """
+    Milliseconds to wait before playing the welcome message. Defaults to the agent's `welcome_message_delay_ms`, or `0`.
+    """
+
     tools: typing_extensions.NotRequired[typing.Sequence[OutboundCallConfigToolsItemParams]]
     """
     Array of built-in or custom tool names to use. A built-in tool can also be passed as an object to set its configuration, e.g. `{ "type": "built_in", "name": "choose_not_to_respond", "tool_config": { "respond_after_sec": 5 } }`. A bare name uses the tool's default configuration.

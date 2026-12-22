@@ -386,6 +386,7 @@ class RawProjectsClient:
         name: typing.Optional[str] = OMIT,
         default_agent: typing.Optional[str] = OMIT,
         max_active_conversations: typing.Optional[int] = OMIT,
+        max_conversation_starts_per_minute: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ProjectsUpdateResponse]:
         """
@@ -405,6 +406,9 @@ class RawProjectsClient:
         max_active_conversations : typing.Optional[int]
             Maximum number of concurrent conversations allowed for this project. When `null`, the workspace `max_active_conversations` limit is used.
 
+        max_conversation_starts_per_minute : typing.Optional[int]
+            Maximum number of conversations that can start per minute in this project. When `null`, the workspace limit is used. Cannot exceed the workspace limit.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -421,6 +425,7 @@ class RawProjectsClient:
                 "name": name,
                 "default_agent": default_agent,
                 "max_active_conversations": max_active_conversations,
+                "max_conversation_starts_per_minute": max_conversation_starts_per_minute,
             },
             headers={
                 "content-type": "application/json",
@@ -473,6 +478,17 @@ class RawProjectsClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -1149,6 +1165,7 @@ class AsyncRawProjectsClient:
         name: typing.Optional[str] = OMIT,
         default_agent: typing.Optional[str] = OMIT,
         max_active_conversations: typing.Optional[int] = OMIT,
+        max_conversation_starts_per_minute: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ProjectsUpdateResponse]:
         """
@@ -1168,6 +1185,9 @@ class AsyncRawProjectsClient:
         max_active_conversations : typing.Optional[int]
             Maximum number of concurrent conversations allowed for this project. When `null`, the workspace `max_active_conversations` limit is used.
 
+        max_conversation_starts_per_minute : typing.Optional[int]
+            Maximum number of conversations that can start per minute in this project. When `null`, the workspace limit is used. Cannot exceed the workspace limit.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1184,6 +1204,7 @@ class AsyncRawProjectsClient:
                 "name": name,
                 "default_agent": default_agent,
                 "max_active_conversations": max_active_conversations,
+                "max_conversation_starts_per_minute": max_conversation_starts_per_minute,
             },
             headers={
                 "content-type": "application/json",
@@ -1236,6 +1257,17 @@ class AsyncRawProjectsClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        construct_type(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

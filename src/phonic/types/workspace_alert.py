@@ -5,12 +5,28 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2
 from ..core.unchecked_base_model import UncheckedBaseModel
+from .workspace_alert_roles_item import WorkspaceAlertRolesItem
 
 
 class WorkspaceAlert(UncheckedBaseModel):
     emails: typing.List[str] = pydantic.Field()
     """
-    Email addresses that receive the alert. Must be unique. An empty list stores the alert with no recipients.
+    Email addresses that receive the alert.
+    """
+
+    roles: typing.List[WorkspaceAlertRolesItem] = pydantic.Field()
+    """
+    Workspace roles whose members receive the alert.
+    """
+
+    member_user_ids: typing.List[str] = pydantic.Field()
+    """
+    User IDs of the workspace members who receive the alert.
+    """
+
+    version: int = pydantic.Field()
+    """
+    Incremented each time the alert is saved. `0` when it has never been saved.
     """
 
     if IS_PYDANTIC_V2:

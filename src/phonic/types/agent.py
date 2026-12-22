@@ -208,6 +208,11 @@ class Agent(UncheckedBaseModel):
     These words, or short phrases, will be more accurately recognized by the agent.
     """
 
+    mcp_server_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    IDs of the MCP servers whose tools are available to the agent.
+    """
+
     observability_integrations: typing.Optional[typing.List[typing.Literal["braintrust"]]] = pydantic.Field(
         default=None
     )
@@ -253,6 +258,11 @@ class Agent(UncheckedBaseModel):
     output_modality: AgentOutputModality = pydantic.Field()
     """
     How the agent replies. `"speech"` streams synthesized audio; `"text"` sends text only. Must match `input_modality`. `"text"` is enabled only by request; see `input_modality`.
+    """
+
+    welcome_message_delay_ms: int = pydantic.Field()
+    """
+    Milliseconds to wait before playing the welcome message.
     """
 
     configuration_endpoint: typing.Optional[AgentConfigurationEndpoint] = pydantic.Field(default=None)

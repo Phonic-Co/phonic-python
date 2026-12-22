@@ -44,9 +44,14 @@ class WorkspaceGetResponse(UncheckedBaseModel):
     IP addresses or CIDR ranges allowed to access the workspace.
     """
 
+    is_discoverable: bool = pydantic.Field()
+    """
+    Whether the workspace is discoverable.
+    """
+
     alerts: WorkspaceGetResponseAlerts = pydantic.Field()
     """
-    Email alert recipients for the workspace, keyed by alert type.
+    Alert recipients for the workspace, keyed by alert type.
     """
 
     if IS_PYDANTIC_V2:

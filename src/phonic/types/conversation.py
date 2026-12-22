@@ -53,9 +53,9 @@ class Conversation(UncheckedBaseModel):
     External ID for conversation tracking.
     """
 
-    origin: ConversationOrigin = pydantic.Field()
+    origin: typing.Optional[ConversationOrigin] = pydantic.Field(default=None)
     """
-    The origin of the conversation.
+    The origin of the conversation. `null` when unknown.
     """
 
     model: ConversationModel = pydantic.Field()
@@ -278,6 +278,11 @@ class Conversation(UncheckedBaseModel):
     Whether the agent replied with `"speech"` or `"text"` in the conversation.
     """
 
+    welcome_message_delay_ms: int = pydantic.Field()
+    """
+    Milliseconds the agent waited before playing the welcome message.
+    """
+
     task_results: typing.Dict[str, typing.Any] = pydantic.Field()
     """
     Results from conversation evaluations and extractions.
@@ -293,9 +298,9 @@ class Conversation(UncheckedBaseModel):
     Phone call metadata. `null` for non-phone call conversations.
     """
 
-    analysis: ConversationAnalysis = pydantic.Field()
+    analysis: typing.Optional[ConversationAnalysis] = pydantic.Field(default=None)
     """
-    Analysis of the conversation including latencies and interruptions.
+    Analysis of the conversation including latencies and interruptions. `null` when the transcripts or audio recordings have been deleted.
     """
 
     is_redacted: typing.Optional[bool] = pydantic.Field(default=None)

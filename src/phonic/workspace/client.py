@@ -79,7 +79,7 @@ class WorkspaceClient:
             IP addresses or CIDR ranges allowed to access the workspace.
 
         alerts : typing.Optional[UpdateWorkspaceRequestAlertsParams]
-            Email alert recipients, keyed by alert type. Replaces the workspace's alerts; alert types omitted from this object are removed.
+            Alert recipients to update, keyed by alert type. Alert types omitted from this object keep their stored recipients.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -253,7 +253,7 @@ class AsyncWorkspaceClient:
             IP addresses or CIDR ranges allowed to access the workspace.
 
         alerts : typing.Optional[UpdateWorkspaceRequestAlertsParams]
-            Email alert recipients, keyed by alert type. Replaces the workspace's alerts; alert types omitted from this object are removed.
+            Alert recipients to update, keyed by alert type. Alert types omitted from this object keep their stored recipients.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

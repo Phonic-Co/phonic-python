@@ -162,6 +162,7 @@ class ProjectsClient:
         name: typing.Optional[str] = OMIT,
         default_agent: typing.Optional[str] = OMIT,
         max_active_conversations: typing.Optional[int] = OMIT,
+        max_conversation_starts_per_minute: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ProjectsUpdateResponse:
         """
@@ -180,6 +181,9 @@ class ProjectsClient:
 
         max_active_conversations : typing.Optional[int]
             Maximum number of concurrent conversations allowed for this project. When `null`, the workspace `max_active_conversations` limit is used.
+
+        max_conversation_starts_per_minute : typing.Optional[int]
+            Maximum number of conversations that can start per minute in this project. When `null`, the workspace limit is used. Cannot exceed the workspace limit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -207,6 +211,7 @@ class ProjectsClient:
             name=name,
             default_agent=default_agent,
             max_active_conversations=max_active_conversations,
+            max_conversation_starts_per_minute=max_conversation_starts_per_minute,
             request_options=request_options,
         )
         return _response.data
@@ -499,6 +504,7 @@ class AsyncProjectsClient:
         name: typing.Optional[str] = OMIT,
         default_agent: typing.Optional[str] = OMIT,
         max_active_conversations: typing.Optional[int] = OMIT,
+        max_conversation_starts_per_minute: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ProjectsUpdateResponse:
         """
@@ -517,6 +523,9 @@ class AsyncProjectsClient:
 
         max_active_conversations : typing.Optional[int]
             Maximum number of concurrent conversations allowed for this project. When `null`, the workspace `max_active_conversations` limit is used.
+
+        max_conversation_starts_per_minute : typing.Optional[int]
+            Maximum number of conversations that can start per minute in this project. When `null`, the workspace limit is used. Cannot exceed the workspace limit.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -552,6 +561,7 @@ class AsyncProjectsClient:
             name=name,
             default_agent=default_agent,
             max_active_conversations=max_active_conversations,
+            max_conversation_starts_per_minute=max_conversation_starts_per_minute,
             request_options=request_options,
         )
         return _response.data
