@@ -83,6 +83,11 @@ class ConversationItemToolCallsItem(UncheckedBaseModel):
     Whether the tool call timed out.
     """
 
+    interrupted: bool = pydantic.Field()
+    """
+    Whether the tool call was interrupted before it finished.
+    """
+
     error_message: typing.Optional[str] = pydantic.Field(default=None)
     """
     Error message if the tool call failed.
