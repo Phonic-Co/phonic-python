@@ -81,6 +81,11 @@ class ConversationItemToolCallsItemParams(typing_extensions.TypedDict):
     Whether the tool call timed out.
     """
 
+    interrupted: bool
+    """
+    Whether the tool call was interrupted before it finished.
+    """
+
     error_message: typing.Optional[str]
     """
     Error message if the tool call failed.
